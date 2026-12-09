@@ -1,36 +1,15 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "crons": [
-    {
-      "path": "/api/cron/supabase-keepalive",
-      "schedule": "0 9 * * *"
-    }
-  ],
-  "redirects": [
-    {
-      "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.thewimmers.ca"
-        }
-      ],
-      "destination": "https://thewimmers.ca/$1",
-      "permanent": true
-    }
-  ],
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "wax-and-web-preview",
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
-        },
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]
     }
   ]

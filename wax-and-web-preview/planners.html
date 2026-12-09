@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For planners and venues | Wax &amp; Web</title>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="inquiry.js" defer></script>
+  <script src="walkthrough.js" defer></script>
+  <script src="guest-preview.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header shell">
+    <a class="brand" href="index.html" aria-label="Wax and Web home"><span class="seal small" aria-hidden="true">W<span>&amp;</span>W</span> Wax <span class="amp">&amp;</span> Web</a>
+    <nav aria-label="Main navigation"><a href="couples.html">For couples</a><a href="planners.html" aria-current="page">For planners &amp; venues</a></nav>
+  </header>
+  <main id="main" class="shell">
+    <section class="subhero planner-intro">
+      <div>
+        <h1>An invitation your couples will love to send</h1>
+        <p>Offer your couples a wedding site and matching print invitation, with guest replies and follow-up handled for them.</p>
+        <a class="button" href="#inquiry">Talk about a client wedding</a>
+      </div>
+      <figure class="planner-walkthrough" data-walkthrough aria-label="Sample client walkthrough">
+        <div class="walkthrough-stage" data-scene="save">
+          <img src="assets/invitation-and-website.jpg" width="1200" height="900" alt="Printed save-the-date and matching wedding website">
+          <p><strong>Save the date</strong><br>Collect mailing addresses and let guests add the date to their calendar.</p>
+        </div>
+        <div class="walkthrough-stage" data-scene="reply" hidden>
+          <div class="reply-preview walkthrough-reply">
+            <span class="preview-title">Your invitation</span>
+            <dl>
+              <div><dt>Attendance</dt><dd>Joyfully accepts</dd></div>
+              <div><dt>Meal choice</dt><dd>Salmon</dd></div>
+              <div><dt>Dietary notes</dt><dd>No dairy</dd></div>
+            </dl>
+          </div>
+          <p><strong>Invitation &amp; RSVP</strong><br>Put replies, meal choices, and wedding details in one place.</p>
+        </div>
+        <div class="walkthrough-stage" data-scene="thanks" hidden>
+          <img src="assets/wedding-gallery.jpg" width="960" height="720" alt="Sample wedding gallery photo of guests raising their glasses">
+          <p><strong>Thank-you</strong><br>Thank guests on the same site and give them a place to share photos.</p>
+        </div>
+        <figcaption class="walkthrough-controls">
+          <button type="button" class="text-action" data-play>Play walkthrough</button>
+          <button type="button" class="text-action" data-next>Next stage</button>
+          <a class="text-link" href="demo.html">Open the sample wedding</a>
+        </figcaption>
+        <p class="sr-only" data-walkthrough-status aria-live="polite"></p>
+      </figure>
+    </section>
+
+    <section class="note-section" aria-labelledby="client-experience-heading">
+      <div>
+        <h2 id="client-experience-heading">Show clients what their guests will see</h2>
+        <p>Each household opens an invitation addressed to them, with the right events and RSVP questions already in place.</p>
+      </div>
+      <div class="private-preview" data-invite-preview>
+        <section data-invite-closed>
+          <h3>Clara &amp; Jules</h3>
+          <form data-invite-form>
+            <label>Sample invitation code<input name="code" value="RIVERA" aria-describedby="planner-code-help" required></label>
+            <p class="form-note" id="planner-code-help">Try RIVERA to open the sample.</p>
+            <button type="submit" class="button">Open the invitation</button>
+            <p class="form-status" role="status" data-invite-status></p>
+          </form>
+        </section>
+        <section data-invite-open hidden>
+          <h3 tabindex="-1">Alex Rivera, you’re invited</h3>
+          <p>Clara and Jules would love to see you at their ceremony and reception.</p>
+          <a class="text-link" href="demo.html?invite=RIVERA#reply">See Alex’s RSVP</a>
+        </section>
+      </div>
+    </section>
+
+    <section class="editorial" aria-labelledby="planner-process">
+      <h2 id="planner-process">We handle the guest follow-up</h2>
+      <dl class="steps">
+        <div><dt>Introduce us</dt><dd>Share your couple’s style, timing, and the guest details your team needs.</dd></div>
+        <div><dt>We take it from there</dt><dd>We design their suite, set up RSVPs, handle reminders, and prepare the thank-you page.</dd></div>
+        <div><dt>Get your final counts</dt><dd>We deliver attendance and meal choices in the format you already send to catering.</dd></div>
+      </dl>
+    </section>
+
+    <section class="note-section" aria-labelledby="report-heading">
+      <div>
+        <h2 id="report-heading">Guest counts and meals, ready for catering</h2>
+        <p>See which guests have replied, what they’re eating, and who still needs a reminder. Export attendance, meal choices, and dietary notes for catering.</p>
+        <a class="text-link" href="demo.html#planner">See the planner view</a>
+      </div>
+      <figure class="report-preview">
+        <figcaption>Sample guest report</figcaption>
+        <table>
+          <thead><tr><th scope="col">Household</th><th scope="col">RSVP</th><th scope="col">Meal</th></tr></thead>
+          <tbody>
+            <tr><td>Rivera</td><td>Attending</td><td>Salmon</td></tr>
+            <tr><td>Ellis</td><td>Attending</td><td>Vegetarian</td></tr>
+            <tr><td>Park</td><td>Awaiting reply</td><td>—</td></tr>
+          </tbody>
+        </table>
+        <p class="report-note">Dietary notes: Rivera, no dairy.</p>
+      </figure>
+    </section>
+
+    <section class="booking" id="inquiry" aria-labelledby="partner-heading">
+      <div>
+        <h2 id="partner-heading">Add it to your next wedding</h2>
+        <dl class="steps partner-options">
+          <div>
+            <dt>Include it in your package</dt>
+            <dd>Pay $750 CAD per wedding. Set your own price or bundle it with your planning services.</dd>
+          </div>
+          <div>
+            <dt>Refer a couple</dt>
+            <dd>Introduce us and we’ll invoice your couple at the $899 CAD partner rate. You receive $149 CAD once the booking is paid in full.</dd>
+          </div>
+        </dl>
+      </div>
+      <form class="inquiry-form" method="post" data-inquiry>
+        <h3>Talk about a client wedding</h3>
+        <label>Your name or studio<input name="names" autocomplete="organization" required></label>
+        <label>Work email<input type="email" name="email" autocomplete="email" required></label>
+        <label>When does your couple want to send their invitations?<input name="timing" placeholder="e.g. late spring" required></label>
+        <button class="button" type="submit">Preview inquiry</button>
+        <p class="form-note">This prototype keeps the inquiry on this page.</p>
+        <p class="form-status" role="status" hidden></p>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer shell"><a class="wordmark" href="index.html">Wax <span class="amp">&amp;</span> Web</a><nav aria-label="Footer navigation"><a href="couples.html">For couples</a></nav></footer>
+</body>
+</html>

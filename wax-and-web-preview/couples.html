@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For couples | Wax &amp; Web</title>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="inquiry.js" defer></script>
+  <script src="guest-preview.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header shell">
+    <a class="brand" href="index.html" aria-label="Wax and Web home"><span class="seal small" aria-hidden="true">W<span>&amp;</span>W</span> Wax <span class="amp">&amp;</span> Web</a>
+    <nav aria-label="Main navigation"><a href="couples.html" aria-current="page">For couples</a><a href="planners.html">For planners &amp; venues</a></nav>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="journey-hero" aria-labelledby="journey-heading" data-stage-preview>
+      <div class="journey-copy">
+        <h1 id="journey-heading">One link for every part of your wedding</h1>
+        <div class="stage-picker" role="group" aria-label="Preview a wedding stage">
+          <button type="button" data-preview-stage="save" aria-controls="journey-save" aria-pressed="true">Save the date</button>
+          <button type="button" data-preview-stage="reply" aria-controls="journey-reply" aria-pressed="false">RSVP</button>
+          <button type="button" data-preview-stage="thanks" aria-controls="journey-thanks" aria-pressed="false">Thank you</button>
+        </div>
+      </div>
+      <div class="journey-scenes">
+        <section class="journey-scene" id="journey-save" data-preview-panel="save">
+          <figure class="guest-preview save-preview">
+            <img src="assets/harbour-watercolour.webp" width="1667" height="944" alt="">
+            <figcaption><span class="preview-title">Clara &amp; Jules</span><span>Saturday, 12 June 2027</span><a class="preview-action" href="assets/clara-jules.ics" download>Add to calendar</a></figcaption>
+          </figure>
+          <p>Collect mailing addresses for your printed invitations and let guests add the date to their calendar in one tap.</p>
+        </section>
+        <section class="journey-scene" id="journey-reply" data-preview-panel="reply" hidden>
+          <figure class="guest-preview reply-preview">
+            <figcaption class="preview-title">Your invitation</figcaption>
+            <dl>
+              <div><dt>Attendance</dt><dd>Joyfully accepts</dd></div>
+              <div><dt>Meal choice</dt><dd>Salmon</dd></div>
+              <div><dt>Dietary notes</dt><dd>No dairy</dd></div>
+            </dl>
+            <p>Locations, itinerary, and dress code</p>
+          </figure>
+          <p>Guests reply for their household, choose meals, and find the details for the day.</p>
+        </section>
+        <section class="journey-scene" id="journey-thanks" data-preview-panel="thanks" hidden>
+          <figure class="guest-preview thanks-preview">
+            <img src="assets/wedding-gallery.jpg" width="960" height="720" alt="Sample guest photo of a toast at the reception">
+            <figcaption><span class="preview-title">Thank you for being there</span></figcaption>
+          </figure>
+          <p>Say thank you and let guests see the wedding photos and share their own.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="paper-spread" aria-labelledby="paper-heading">
+      <h2 id="paper-heading">Your invitation on paper and on screen</h2>
+      <figure class="stationery">
+        <img src="assets/invitation-and-website.jpg" width="1200" height="900" alt="Clara and Jules’s printed save-the-date beside its matching website on a phone" loading="lazy">
+      </figure>
+    </section>
+
+    <section class="note-section" aria-labelledby="personal-heading">
+      <div>
+        <h2 id="personal-heading">An invitation that knows who it’s for</h2>
+        <p>Each household gets its own link or code. Guests are greeted by name, see the events they’re invited to, and can reply and choose meals together.</p>
+      </div>
+      <div class="private-preview" data-invite-preview>
+        <section data-invite-closed>
+          <h3>Clara &amp; Jules</h3>
+          <form data-invite-form>
+            <label>Sample invitation code<input name="code" value="RIVERA" aria-describedby="couple-code-help" required></label>
+            <p class="form-note" id="couple-code-help">Try RIVERA to open the sample.</p>
+            <button type="submit" class="button">Open the invitation</button>
+            <p class="form-status" role="status" data-invite-status></p>
+          </form>
+        </section>
+        <section data-invite-open hidden>
+          <h3 tabindex="-1">Alex Rivera, you’re invited</h3>
+          <p>Clara and Jules would love to see you at their ceremony and reception.</p>
+          <a class="text-link" href="demo.html?invite=RIVERA#reply">See Alex’s RSVP</a>
+        </section>
+      </div>
+    </section>
+
+    <section class="note-section" aria-labelledby="reminders-heading">
+      <div>
+        <h2 id="reminders-heading">Skip the awkward “just checking in” texts</h2>
+        <p>We follow up by email and send up to two texts to guests who opted in and still need to reply. You can see who’s coming without chasing anyone yourself.</p>
+      </div>
+      <figure class="reminder-example">
+        <blockquote><p>Hi Alex! Clara and Jules are finalizing their wedding plans. Could you RSVP by May 15?</p><a href="demo.html?invite=RIVERA#reply">Open your RSVP</a></blockquote>
+        <figcaption>Sample text reminder</figcaption>
+      </figure>
+    </section>
+
+    <section class="booking" id="inquiry" aria-labelledby="package-heading">
+      <div>
+        <h2 id="package-heading">The invitation package</h2>
+        <p class="price">$999 <small>CAD</small></p>
+        <p>Working with a planner or venue? Ask about adding Wax &amp; Web to your wedding package.</p>
+        <p>50% to get started. The balance is due before we send the print file or launch the formal invitation, whichever comes first. Printing is separate.</p>
+      </div>
+      <form class="inquiry-form" method="post" data-inquiry>
+        <h3>Book an intro call</h3>
+        <label>Your names<input name="names" autocomplete="name" required></label>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <label>When would you like to send your save-the-date or invitation?<input name="timing" placeholder="e.g. early March" required></label>
+        <button class="button" type="submit">Preview your request</button>
+        <p class="form-note">This prototype keeps the inquiry on this page.</p>
+        <p class="form-status" role="status" hidden></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer shell"><a class="wordmark" href="index.html">Wax <span class="amp">&amp;</span> Web</a><nav aria-label="Footer navigation"><a href="planners.html">For planners &amp; venues</a></nav></footer>
+</body>
+</html>

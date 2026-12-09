@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wedding example | Wax &amp; Web</title>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="demo.js?v=3" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header shell">
+    <a class="brand" href="index.html" aria-label="Wax and Web home"><span class="seal small" aria-hidden="true">W<span>&amp;</span>W</span> Wax <span class="amp">&amp;</span> Web</a>
+    <nav aria-label="Main navigation"><a href="couples.html">For couples</a><a href="planners.html">For planners &amp; venues</a></nav>
+  </header>
+  <main id="main" class="shell sample">
+    <h1>Clara <span class="amp">&amp;</span> Jules</h1>
+    <p>A sample wedding. You can try each stage without sending anything.</p>
+    <fieldset class="stages">
+      <legend class="sr-only">Choose a wedding stage</legend>
+      <button type="button" data-stage="save" aria-pressed="true" aria-controls="demo-save">Save the date</button>
+      <button type="button" data-stage="reply" aria-pressed="false" aria-controls="demo-reply">Invitation &amp; RSVP</button>
+      <button type="button" data-stage="thanks" aria-pressed="false" aria-controls="demo-thanks">Thank-you</button>
+      <button type="button" data-stage="planner" aria-pressed="false" aria-controls="demo-planner">Planner view</button>
+    </fieldset>
+
+    <section class="demo-panel guest-panel" id="demo-save" aria-labelledby="save-title">
+      <div>
+        <h2 id="save-title">Save the date</h2>
+        <p>Saturday, June 12, 2027 · A wedding by the water</p>
+        <a class="text-link calendar-link" href="assets/clara-jules.ics" download>Add to calendar</a>
+        <form id="contact-form">
+          <label for="sample-email">Sample guest email</label>
+          <input id="sample-email" type="email" value="alex@example.com" readonly>
+          <label for="sample-address">Sample mailing address</label>
+          <input id="sample-address" type="text" value="123 Example Lane, Oakville, ON" readonly>
+          <label class="check"><input id="sample-sms" type="checkbox"> Use a sample number and opt in to texts</label>
+          <button class="button" type="submit">Save sample contact</button>
+        </form>
+        <p id="contact-status" class="form-status" role="status"></p>
+      </div>
+      <img src="assets/harbour-watercolour.webp" width="1667" height="944" alt="Watercolour of a quiet harbour and a boathouse">
+    </section>
+
+    <section class="demo-panel guest-panel reply-panel" id="demo-reply" aria-labelledby="reply-title" hidden>
+      <div>
+        <h2 id="reply-title">Your invitation</h2>
+        <p>Alex Rivera · One guest</p>
+        <form id="reply-form">
+          <label for="attendance">Will you attend?</label>
+          <select id="attendance" name="attendance" required>
+            <option value="">Choose a response</option>
+            <option value="attending">Joyfully accepts</option>
+            <option value="declined">Regretfully declines</option>
+          </select>
+          <div class="dietary-fields" id="meal-field" hidden>
+            <label for="meal">Meal choice</label>
+            <select id="meal" name="meal" disabled>
+              <option value="">Choose a meal</option>
+              <option>Salmon</option>
+              <option>Chicken</option>
+              <option>Vegetarian</option>
+            </select>
+            <label for="dietary">Dietary notes (optional)</label>
+            <textarea id="dietary" name="dietary" rows="2" maxlength="180" disabled></textarea>
+          </div>
+          <button class="button" type="submit">Save sample RSVP</button>
+        </form>
+        <p id="reply-status" class="form-status" role="status"></p>
+        <button type="button" class="text-action" data-go="planner">See the planner view</button>
+      </div>
+      <div class="invitation-details">
+        <h3>Wedding details</h3>
+        <dl>
+          <div><dt>Locations</dt><dd>Ceremony at the Harbour Garden. Dinner and dancing at the Boathouse, Oakville.</dd></div>
+          <div><dt>Itinerary</dt><dd>3:30 pm ceremony<br>5:00 pm cocktails<br>6:00 pm dinner</dd></div>
+          <div><dt>Dress code</dt><dd>Cocktail attire</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="demo-panel guest-panel" id="demo-thanks" aria-labelledby="thanks-title" hidden>
+      <div>
+        <h2 id="thanks-title">Thank you for being there</h2>
+        <p>Thank you for celebrating with us. Add your favourites and see the day through everyone else’s eyes.</p>
+        <label class="photo-picker" for="add-sample-photo">Add a photo to the sample gallery</label>
+        <input id="add-sample-photo" type="file" accept="image/jpeg,image/png,image/webp">
+        <p class="form-note">Your photo stays in this tab.</p>
+        <p class="form-status" id="photo-status" role="status"></p>
+      </div>
+      <div class="gallery-example">
+        <img src="assets/wedding-gallery.jpg" width="960" height="720" alt="Sample photograph of wedding guests raising their glasses">
+        <div id="sample-gallery"></div>
+      </div>
+    </section>
+
+    <section class="demo-panel" id="demo-planner" aria-labelledby="planner-demo-title" hidden>
+      <h2 id="planner-demo-title">Guest list for Clara &amp; Jules</h2>
+      <dl class="counts" aria-label="Household counts">
+        <div><dt>Attending</dt><dd id="count-attending">1</dd></div>
+        <div><dt>Awaiting reply</dt><dd id="count-pending">2</dd></div>
+        <div><dt>Declined</dt><dd id="count-declined">0</dd></div>
+      </dl>
+      <div class="table-scroll">
+        <table>
+          <caption class="sr-only">Sample household responses</caption>
+          <thead><tr><th scope="col">Household</th><th scope="col">RSVP</th><th scope="col">Meal</th><th scope="col">Dietary notes</th></tr></thead>
+          <tbody id="guest-rows"></tbody>
+        </table>
+      </div>
+      <p id="reminder-summary" aria-live="polite"></p>
+      <div class="actions">
+        <button class="button" id="download-report" type="button">Download sample CSV</button>
+        <button class="text-action" id="reset-demo" type="button">Reset sample</button>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer shell"><a class="wordmark" href="index.html">Wax <span class="amp">&amp;</span> Web</a><nav aria-label="Footer navigation"><a href="couples.html">For couples</a><a href="planners.html">For planners</a></nav></footer>
+</body>
+</html>
