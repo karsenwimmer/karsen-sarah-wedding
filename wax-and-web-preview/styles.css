@@ -16,6 +16,7 @@
   --muted: #535a51;
   --brass: #795d2f;
   --foil: #dfc68f;
+  --focus: var(--brass);
   --serif: Baskerville, "Baskerville Old Face", "Palatino Linotype", Georgia, serif;
   --sans: "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --section-space: clamp(3.4rem, 7vw, 6.5rem);
@@ -34,7 +35,7 @@ a { color: inherit; text-underline-offset: .22em; }
 button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: default; opacity: .68; }
-:focus-visible { outline: 2px solid var(--brass); outline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
 .skip { position: absolute; inset-block-start: -8rem; z-index: 5; padding: .5rem 1rem; }
 .skip:focus { inset-block-start: .4rem; background: var(--ground); }
 .shell { width: min(74rem, calc(100% - 5rem)); margin-inline: auto; }
@@ -75,12 +76,18 @@ p + p { margin-top: .6rem; }
 .text-link, .text-action { color: var(--deep); font-size: .96rem; font-weight: 600; text-decoration: underline; text-underline-offset: .29em; }
 .text-link:hover, .text-action:hover { text-decoration-thickness: 2px; }
 .text-action { padding: .45rem 0; border: 0; background: transparent; }
-.home-page {
+.studio-page {
   --ground: #fdfdfb;
-  --ink: #292725;
-  --muted: #55534e;
-  --pine: #292725;
-  --deep: #49423c;
+  --paper: #f4f3ee;
+  --ink: #453f3b;
+  --muted: #625a55;
+  --pine: var(--ink);
+  --deep: #332e2a;
+  --focus: var(--ink);
+}
+.studio-page .amp { color: inherit; }
+.studio-page .seal { color: var(--paper); outline-color: #bbb8b2; }
+.home-page {
   --serif: "Hedvig Letters Serif", Baskerville, Georgia, serif;
 }
 .home-header {
@@ -105,7 +112,7 @@ p + p { margin-top: .6rem; }
 .home-hero .button { display: inline-flex; align-items: center; gap: .8rem; margin-top: 1.65rem; }
 .home-example { scroll-margin-top: 1.25rem; }
 .home-feature { margin-block: 0; }
-.home-feature > img { display: block; width: 100%; height: auto; background: #f4f1e8; }
+.home-feature > img { display: block; width: 100%; height: auto; background: var(--paper); }
 .home-feature figcaption {
   display: grid;
   grid-template-columns: .82fr 1fr;
@@ -114,7 +121,7 @@ p + p { margin-top: .6rem; }
   padding: clamp(1.6rem, 4.8vw, 3.9rem) 0 clamp(3.25rem, 7vw, 6rem);
 }
 .home-feature figcaption p, .home-suite p, .home-service p { color: var(--muted); }
-.home-suite { background: #edf0ed; }
+.home-suite { background: #ead7cf; }
 .home-suite-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -124,7 +131,7 @@ p + p { margin-top: .6rem; }
   padding-block: clamp(3.25rem, 7vw, 6.5rem);
 }
 .home-suite figure { display: grid; justify-items: center; gap: 1.42rem; margin: 0; text-align: center; }
-.home-suite img { display: block; height: auto; box-shadow: 3px 9px 21px #252a2426; }
+.home-suite img { display: block; height: auto; box-shadow: 3px 9px 21px #453f3b26; }
 .home-print img { width: min(100%, 19rem); }
 .home-reply img { width: min(100%, 14.25rem); }
 .home-suite h3 { font-size: clamp(1.48rem, 3.2vw, 2.1rem); }
@@ -137,7 +144,7 @@ p + p { margin-top: .6rem; }
 }
 .home-service h2 { font-size: clamp(1.8rem, 3.35vw, 2.9rem); text-wrap: pretty; }
 .home-service p { max-width: 40ch; margin-top: .85rem; }
-.home-contact { padding-block: clamp(3.45rem, 8vw, 6.3rem); background: #f0efeb; text-align: center; }
+.home-contact { padding-block: clamp(3.45rem, 8vw, 6.3rem); background: var(--paper); text-align: center; }
 .home-contact .button { margin-top: 1.4rem; }
 .subhero p { color: var(--muted); max-width: 44ch; margin: 1.34rem 0 1.7rem; }
 .stationery {
