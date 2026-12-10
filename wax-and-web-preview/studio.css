@@ -1,11 +1,10 @@
 .home-page {
   --story-space: clamp(4.25rem, 8.8vw, 8.2rem);
-  --rose: #ead7cf;
 }
 .home-header nav { gap: .65rem clamp(.9rem, 2.75vw, 2.6rem); }
 
 .suite-figure { margin: 0; }
-.suite-backdrop { background: var(--rose); }
+.suite-backdrop { background: var(--ground); }
 .suite-composition {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
