@@ -111,8 +111,6 @@ p + p { margin-top: .6rem; }
 .home-hero p { max-width: 53ch; margin-top: 1.45rem; color: var(--muted); text-wrap: pretty; }
 .home-hero .button { display: inline-flex; align-items: center; gap: .8rem; margin-top: 1.65rem; }
 .home-example { scroll-margin-top: 1.25rem; }
-.home-contact { padding-block: clamp(3.45rem, 8vw, 6.3rem); background: var(--paper); text-align: center; }
-.home-contact .button { margin-top: 1.4rem; }
 .subhero p { color: var(--muted); max-width: 44ch; margin: 1.34rem 0 1.7rem; }
 .stationery {
   margin: 0;

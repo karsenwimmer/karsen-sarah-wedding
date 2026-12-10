@@ -71,7 +71,7 @@
   justify-self: end;
 }
 .suite-caption p { margin-top: 1rem; max-width: 34ch; }
-.suite-caption p, .story-copy p, .story-intro p, .handoff-grid p { color: var(--muted); }
+.suite-caption p, .story-copy p, .story-intro p { color: var(--muted); }
 
 .home-journey {
   display: grid;
@@ -109,7 +109,7 @@
 .thanks-preview-home figcaption { padding: clamp(1.4rem, 3vw, 2.45rem) 1.25rem; }
 .thanks-preview-home figcaption p { margin: 0 auto .8rem; font: 400 clamp(1.45rem, 3vw, 2.3rem)/1.18 var(--serif); }
 
-.personal-story, .home-handoff { padding-block: var(--story-space); }
+.personal-story { padding-block: var(--story-space); }
 .story-intro { text-align: center; }
 .story-intro p { margin-inline: auto; max-width: 52ch; }
 .personal-spread {
@@ -191,27 +191,25 @@
 .reminder-phone blockquote { margin: 0 1.3rem 0 0; padding: .85rem .95rem; border-radius: .85rem .85rem .85rem .18rem; background: #edebe8; }
 .reminder-phone a { display: inline-block; margin-top: .45rem; color: #3f4d67; }
 
-.handoff-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.6rem, 5vw, 5rem);
-  max-width: 56rem;
-  margin: clamp(2.6rem, 5vw, 4.7rem) auto;
+.guest-handoff {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: clamp(1.9rem, 5.2vw, 5rem);
+  padding-block-start: 0;
 }
-.handoff-grid p { margin-top: .65rem; }
 .home-report {
-  max-width: 56rem;
-  margin: 0 auto;
-  padding: clamp(1.1rem, 4.5vw, 2.55rem);
-  background: var(--paper);
+  min-width: 0;
+  margin: 0;
+  padding: clamp(1rem, 3.8vw, 2.45rem);
+  background: var(--ground);
 }
 .home-report figcaption { font: 400 clamp(1.45rem, 3vw, 2rem)/1.18 var(--serif); }
 .home-report table { margin-top: .65rem; font-size: .94rem; }
 .home-report tbody th { font-weight: 500; }
 .home-report tbody tr + tr { border-top: 1px solid #ddd9d2; }
 .home-report > a { display: inline-block; margin-top: .8rem; }
+.home-contact { padding-block: var(--story-space); text-align: center; }
+.home-contact p { max-width: 47ch; margin: 1rem auto 0; color: var(--muted); }
 .home-contact .actions { justify-content: center; margin-top: 1.65rem; }
-.home-contact .actions .button { margin-top: 0; }
 
 .pricing-page {
   --serif: "Hedvig Letters Serif", Baskerville, Georgia, serif;
@@ -237,7 +235,7 @@
   .suite-caption p { max-width: 48ch; }
 }
 @media (max-width: 45rem) {
-  .story-row, .handoff-grid, .pricing-main { grid-template-columns: 1fr; }
+  .story-row, .pricing-main { grid-template-columns: 1fr; }
   .story-row-reversed .story-copy, .story-row-reversed .story-image { grid-area: auto; }
   .story-copy, .story-image, .thanks-preview-home, .pricing-main > section { max-width: 34rem; width: 100%; margin-inline: auto; }
   .suite-composition { grid-template-columns: 1fr 1fr; justify-items: center; gap: 1rem; }
@@ -255,4 +253,6 @@
   .qr-proof img { width: min(100%, 7.5rem); }
   .personal-controls { gap: .85rem; }
   .invitation-play { width: 100%; padding-inline: .45rem; font-size: .85rem; }
+  .home-report table { font-size: .83rem; }
+  .home-report th, .home-report td { padding-inline-end: .35rem; }
 }
