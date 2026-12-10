@@ -73,11 +73,14 @@
 .suite-caption p { margin-top: 1rem; max-width: 34ch; }
 .suite-caption p, .story-copy p, .story-intro p, .handoff-grid p { color: var(--muted); }
 
-.journey-heading {
-  padding-block-start: var(--story-space);
-  text-align: center;
+.home-journey {
+  display: grid;
+  row-gap: clamp(3.25rem, 8vw, 6.5rem);
+  padding-block: var(--story-space);
+  background: #f4e9e5;
 }
-.journey-heading h2, .story-intro { max-width: 44rem; margin-inline: auto; }
+.journey-heading { text-align: center; }
+.journey-heading, .story-intro { max-width: 44rem; margin-inline: auto; }
 .story-row {
   display: grid;
   grid-template-columns: minmax(0, .83fr) minmax(0, 1fr);
@@ -85,7 +88,7 @@
   gap: clamp(2.1rem, 7vw, 7.5rem);
   padding-block: var(--story-space);
 }
-.save-story { padding-block: clamp(3.4rem, 6vw, 6rem) calc(var(--story-space) / 2); }
+.home-journey .story-row { padding-block: 0; }
 .story-row-reversed { grid-template-columns: minmax(0, 1fr) minmax(0, .83fr); }
 .story-row-reversed .story-copy { grid-area: 1 / 2; }
 .story-row-reversed .story-image { grid-area: 1 / 1; }
@@ -206,7 +209,6 @@
   .story-row, .handoff-grid, .pricing-main { grid-template-columns: 1fr; }
   .story-row-reversed .story-copy, .story-row-reversed .story-image { grid-area: auto; }
   .story-copy, .story-image, .thanks-preview-home, .pricing-main > section { max-width: 34rem; width: 100%; margin-inline: auto; }
-  .save-story { padding-block-end: 0; }
   .suite-composition { grid-template-columns: 1fr 1fr; justify-items: center; gap: 1rem; }
   .suite-laptop { grid-area: 1 / 1 / 2 / 3; width: 88%; margin-bottom: 0; }
   .suite-paper { grid-area: 2 / 1; width: min(76%, 12rem); justify-self: center; align-self: center; margin-top: -.25rem; }
