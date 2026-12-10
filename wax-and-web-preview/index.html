@@ -7,7 +7,8 @@
   <title>Wax &amp; Web | Wedding invitations and websites</title>
   <link rel="preload" href="assets/hedvig-letters-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=15">
-  <link rel="stylesheet" href="studio.css?v=4">
+  <link rel="stylesheet" href="studio.css?v=5">
+  <script src="invitation-preview.js" defer></script>
 </head>
 <body class="studio-page home-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -88,32 +89,40 @@
       </section>
     </section>
 
-    <section class="personal-story shell" aria-labelledby="personal-story-heading">
+    <section class="personal-story shell" id="personal-invitation" aria-labelledby="personal-story-heading" data-invitation-preview>
       <div class="story-intro">
         <h2 id="personal-story-heading">An invitation that knows who it’s for</h2>
         <p>Guests scan the QR code or type the unique code on their card. The site greets their household by name and shows exactly who’s invited.</p>
       </div>
       <div class="personal-spread">
-        <div class="qr-proof">
-          <p class="qr-heading">Kindly reply</p>
-          <p>By May 1, 2027</p>
-          <a href="demo.html?invite=Q7M4K9#reply" aria-label="Open the sample invitation for Avery and Jordan">
-            <img src="assets/wimmers-sample-qr.png" width="318" height="318" alt="Scannable QR code for the sample invitation" loading="lazy">
-          </a>
-          <p class="qr-code">Q7M4K9</p>
-          <p>Scan to open your invitation</p>
+        <div class="personal-controls">
+          <div class="qr-proof">
+            <p class="qr-heading">Kindly reply</p>
+            <p>By May 1, 2027</p>
+            <a href="demo.html?invite=Q7M4K9#reply" aria-label="Open the sample invitation for Avery and Jordan">
+              <img src="assets/wimmers-sample-qr.png" width="318" height="318" alt="Scannable QR code for the sample invitation" loading="lazy">
+            </a>
+            <p class="qr-code" data-invitation-code>Q7M4K9</p>
+            <p>Scan to open your invitation</p>
+          </div>
+          <button class="button invitation-play" type="button" aria-controls="invitation-phone" hidden>Try the invitation</button>
+          <p class="sr-only" role="status" data-invitation-status></p>
         </div>
-        <div class="personal-phone phone-frame">
-          <img src="assets/wimmers-rsvp.jpg" width="430" height="860" alt="The RSVP opens with the greeting Avery and Jordan, we’ve saved a place for you" loading="lazy">
+        <div class="personal-phone phone-frame" id="invitation-phone" role="img" aria-label="Phone preview of the wedding invitation" data-invitation-state="ready">
+          <div class="invitation-window" aria-hidden="true">
+            <div class="invitation-track">
+              <div class="invitation-screen invitation-entry">
+                <img class="invitation-locked" src="assets/wimmers-rsvp-locked.jpg" width="430" height="778" alt="" loading="lazy">
+                <span class="invitation-typed-code"></span>
+                <img class="invitation-unlocked" src="assets/wimmers-rsvp-mobile.jpg" width="430" height="800" alt="" loading="lazy">
+              </div>
+              <div class="invitation-screen">
+                <img src="assets/wimmers-rsvp.jpg" width="430" height="860" alt="" loading="lazy">
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-      <form class="sample-code-form" action="demo.html#reply" method="get">
-        <label for="home-invite-code">Try the sample invitation code</label>
-        <div>
-          <input id="home-invite-code" name="invite" placeholder="Q7M4K9" pattern="[Qq]7[Mm]4[Kk]9" title="Use the sample code Q7M4K9" maxlength="6" autocomplete="off" spellcheck="false" required>
-          <button class="button" type="submit">Open invitation</button>
-        </div>
-      </form>
     </section>
 
     <section class="story-band" aria-labelledby="reminder-heading">

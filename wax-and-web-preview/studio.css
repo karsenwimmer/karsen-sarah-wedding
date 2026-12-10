@@ -121,6 +121,7 @@
   max-width: 43rem;
   margin: clamp(2.65rem, 6vw, 5rem) auto 0;
 }
+.personal-controls { display: grid; justify-items: center; gap: 1.45rem; width: 100%; }
 .qr-proof {
   width: min(100%, 18rem);
   padding: clamp(1.4rem, 3vw, 2.45rem) 1rem;
@@ -135,15 +136,45 @@
 .qr-proof img { display: block; width: clamp(6.5rem, 14vw, 9.25rem); height: auto; }
 .qr-proof .qr-code { margin-bottom: .45rem; font-size: 1.1rem; font-weight: 700; letter-spacing: .12em; }
 .qr-proof p:last-child { font-size: .86rem; }
-.personal-phone { width: min(100%, 14.2rem); }
-.sample-code-form {
-  width: min(100%, 26rem);
-  margin: clamp(2rem, 5vw, 3.5rem) auto 0;
-  text-align: center;
+.personal-phone { width: min(100%, 15rem); container-type: inline-size; }
+.invitation-play { min-width: min(100%, 10.5rem); }
+.invitation-play[aria-disabled="true"] { cursor: wait; opacity: .72; }
+.invitation-window, .invitation-screen { aspect-ratio: 430 / 800; overflow: hidden; }
+.invitation-screen { position: relative; }
+.invitation-screen img { display: block; width: 100%; height: auto; }
+.invitation-screen .invitation-locked, .invitation-screen .invitation-unlocked { height: 100%; }
+.invitation-unlocked { position: absolute; inset: 0; opacity: 0; }
+.invitation-typed-code:not(:empty) {
+  position: absolute;
+  inset: 67.94% auto auto 9.9%;
+  display: grid;
+  align-items: center;
+  width: 55%;
+  height: 6.17%;
+  padding-inline-start: 2.7%;
+  background: #fffdf7;
+  color: #292725;
+  font-size: clamp(.36rem, 3.72cqw, .72rem);
+  letter-spacing: .07em;
 }
-.sample-code-form > div { display: flex; gap: .55rem; margin-top: .65rem; }
-.sample-code-form input[name="invite"] { min-width: 0; margin: 0; text-align: left; text-transform: uppercase; }
-.sample-code-form button { flex: 0 0 auto; }
+[data-invitation-state="unlocking"] .invitation-entry::after {
+  position: absolute;
+  inset: 67.94% 9.9% auto auto;
+  width: 25.2%;
+  height: 6.17%;
+  background: #b18b4940;
+  content: "";
+}
+[data-invitation-state="unlocked"] .invitation-unlocked,
+[data-invitation-state="open"] .invitation-unlocked { opacity: 1; transition: opacity 260ms ease; }
+[data-invitation-state="open"] .invitation-track {
+  transform: translateY(-50%);
+  transition: transform 1800ms cubic-bezier(.65, 0, .35, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-invitation-state="open"] .invitation-track,
+  [data-invitation-state="open"] .invitation-unlocked { transition: none; }
+}
 
 .reminder-phone {
   width: min(100%, 18.1rem);
@@ -222,5 +253,6 @@
   .personal-spread { gap: .8rem; }
   .qr-proof { padding: 1.2rem .55rem; transform: none; }
   .qr-proof img { width: min(100%, 7.5rem); }
-  .sample-code-form input[name="invite"] { padding-inline: .5rem; }
+  .personal-controls { gap: .85rem; }
+  .invitation-play { width: 100%; padding-inline: .45rem; font-size: .85rem; }
 }
