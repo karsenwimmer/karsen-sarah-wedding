@@ -256,3 +256,7 @@
   .home-report table { font-size: .83rem; }
   .home-report th, .home-report td { padding-inline-end: .35rem; }
 }
+@media (max-width: 23rem) {
+  .home-report :is(th, td) { padding-inline: .25rem; }
+  .home-report :is(th, td):first-child { padding-inline-start: 0; }
+}
