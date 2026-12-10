@@ -6,7 +6,8 @@
   <meta name="description" content="Custom wedding websites and matching invitations, from save-the-date to thank-you.">
   <title>Wax &amp; Web | Wedding invitations and websites</title>
   <link rel="preload" href="assets/hedvig-letters-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=14">
+  <link rel="stylesheet" href="styles.css?v=15">
+  <link rel="stylesheet" href="studio.css?v=1">
 </head>
 <body class="studio-page home-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -15,7 +16,10 @@
       <img src="assets/wax-web-broken-ring-monogram-v3.png" width="240" height="240" alt="">
       <span>Wax &amp; Web</span>
     </a>
-    <nav aria-label="Main navigation"><a href="planners.html">For planners &amp; venues</a></nav>
+    <nav aria-label="Main navigation">
+      <a href="pricing.html">Pricing</a>
+      <a href="planners.html">For planners &amp; venues</a>
+    </nav>
   </header>
 
   <main id="main" tabindex="-1">
@@ -26,51 +30,156 @@
     </section>
 
     <section class="home-example" id="wedding-example" aria-labelledby="example-heading">
-      <figure class="home-feature shell">
-        <img src="assets/wimmers-save-the-date.jpg" width="1360" height="860" alt="Karsen and Sarah’s save-the-date website, with their gold monogram and a watercolour of Bronte Harbour" fetchpriority="high">
-        <figcaption>
-          <h2 id="example-heading">Karsen &amp; Sarah</h2>
-          <p>The save the date introduced their waterfront wedding, let guests add it to their calendars, and collected mailing addresses for the printed invitation.</p>
+      <figure class="suite-figure">
+        <div class="suite-backdrop">
+          <div class="suite-composition shell">
+            <div class="suite-laptop">
+              <div class="laptop-screen">
+                <img src="assets/wimmers-rsvp-laptop.jpg" width="1360" height="862" alt="Karsen and Sarah’s illustrated RSVP website on a laptop" fetchpriority="high">
+              </div>
+              <div class="laptop-base" aria-hidden="true"></div>
+            </div>
+            <img class="suite-paper" src="assets/wimmers-paper-invitation.jpg" width="680" height="1020" alt="Karsen and Sarah’s printed invitation with the same monogram and harbour artwork">
+            <div class="suite-phone phone-frame">
+              <img src="assets/wimmers-rsvp.jpg" width="430" height="860" alt="The matching mobile RSVP with Avery and Jordan’s personal greeting">
+            </div>
+          </div>
+        </div>
+        <figcaption class="suite-caption shell">
+          <h2 id="example-heading">From paper to page</h2>
+          <p>Karsen &amp; Sarah’s invitation carries the same lettering, monogram, and Bronte Harbour watercolour from the printed card to the RSVP on every screen.</p>
         </figcaption>
       </figure>
+    </section>
 
-      <div class="home-suite">
-        <div class="shell home-suite-pair">
-          <figure class="home-print">
-            <img src="assets/wimmers-paper-invitation.jpg" width="680" height="1020" alt="Karsen and Sarah’s paper invitation with their monogram, calligraphy, and matching sailboat watercolour" loading="lazy">
-            <figcaption>
-              <h3>On paper</h3>
-              <p>We carried the monogram, lettering, and harbour artwork onto the printed invitation design.</p>
-            </figcaption>
-          </figure>
-          <figure class="home-reply">
-            <img src="assets/wimmers-rsvp.jpg" width="430" height="860" alt="The wedding RSVP site greeting sample guests Avery and Jordan by name and showing their attendance and meal options" loading="lazy">
-            <figcaption>
-              <h3>Personal to each guest</h3>
-              <p>With their household’s invitation, guests can reply, choose a meal, and share dietary needs.</p>
-            </figcaption>
-          </figure>
+    <div class="journey-heading shell">
+      <h2>One website, from save the date to thank you</h2>
+    </div>
+
+    <section class="story-row shell save-story" aria-labelledby="save-story-heading">
+      <div class="story-copy">
+        <h3 id="save-story-heading">Save the date</h3>
+        <p>Give your guests a date to look forward to and an easy way to add it to their calendars. They can leave their email and mailing address on the same site, ready for the formal invitation.</p>
+      </div>
+      <figure class="story-image">
+        <img src="assets/wimmers-save-the-date.jpg" width="1360" height="860" alt="The original save-the-date website with its wedding date and calendar options" loading="lazy">
+      </figure>
+    </section>
+
+    <section class="story-row story-row-reversed shell" aria-labelledby="reply-story-heading">
+      <div class="story-copy">
+        <h3 id="reply-story-heading">Invitation &amp; RSVP</h3>
+        <p>When the invitations go out, the same site collects attendance, meal choices, and dietary needs. It also gives guests one place to check the itinerary, venue addresses, dress code, and travel details.</p>
+      </div>
+      <figure class="story-image reply-story-image">
+        <img src="assets/wimmers-rsvp-form.jpg" width="936" height="996" alt="The wedding RSVP form for Avery and Jordan showing attendance, meal selection, and dietary notes" loading="lazy">
+      </figure>
+    </section>
+
+    <section class="story-band" aria-labelledby="thanks-story-heading">
+      <div class="story-row shell">
+        <div class="story-copy">
+          <h3 id="thanks-story-heading">Thank you</h3>
+          <p>After the wedding, the same link becomes a thank-you page. Guests can add their own photos and see what others captured. You can share your photographer’s gallery there too.</p>
         </div>
+        <figure class="thanks-preview-home">
+          <img src="assets/wedding-gallery.jpg" width="960" height="720" alt="Sample wedding photo of guests raising a toast" loading="lazy">
+          <figcaption>
+            <p>Thank you for celebrating with us</p>
+            <a class="text-link" href="demo.html?invite=Q7M4K9#thanks">Explore the sample gallery <span aria-hidden="true">↗</span></a>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <div class="home-service shell">
-      <section aria-labelledby="follow-up-heading">
-        <h2 id="follow-up-heading">We’ll handle the reminders</h2>
-        <p>When the RSVP deadline gets close, we follow up with guests who haven’t replied so you can get on with planning.</p>
-      </section>
-      <section aria-labelledby="thank-you-heading">
-        <h2 id="thank-you-heading">Thank them in the same place</h2>
-        <p>After the wedding, turn your site into a thank-you page where guests can share their photos and see everyone else’s.</p>
-      </section>
-    </div>
+    <section class="personal-story shell" aria-labelledby="personal-story-heading">
+      <div class="story-intro">
+        <h2 id="personal-story-heading">An invitation that knows who it’s for</h2>
+        <p>Guests scan the QR code or type the unique code on their card. The site greets their household by name and shows exactly who’s invited.</p>
+      </div>
+      <div class="personal-spread">
+        <div class="qr-proof">
+          <p class="qr-heading">Kindly reply</p>
+          <p>By May 1, 2027</p>
+          <a href="demo.html?invite=Q7M4K9#reply" aria-label="Open the sample invitation for Avery and Jordan">
+            <img src="assets/wimmers-sample-qr.png" width="318" height="318" alt="Scannable QR code for the sample invitation" loading="lazy">
+          </a>
+          <p class="qr-code">Q7M4K9</p>
+          <p>Scan to open your invitation</p>
+        </div>
+        <div class="personal-phone phone-frame">
+          <img src="assets/wimmers-rsvp.jpg" width="430" height="860" alt="The RSVP opens with the greeting Avery and Jordan, we’ve saved a place for you" loading="lazy">
+        </div>
+      </div>
+      <form class="sample-code-form" action="demo.html#reply" method="get">
+        <label for="home-invite-code">Try the sample invitation code</label>
+        <div>
+          <input id="home-invite-code" name="invite" placeholder="Q7M4K9" pattern="[Qq]7[Mm]4[Kk]9" title="Use the sample code Q7M4K9" maxlength="6" autocomplete="off" spellcheck="false" required>
+          <button class="button" type="submit">Open invitation</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="story-band" aria-labelledby="reminder-heading">
+      <div class="story-row shell">
+        <div class="story-copy">
+          <h2 id="reminder-heading">We’ll handle the reminders</h2>
+          <p>As the deadline approaches, we email guests who still need to reply and text those who’ve opted in. You can get on with wedding planning without sending the awkward “just checking in” text yourself.</p>
+        </div>
+        <figure class="reminder-phone phone-frame">
+          <figcaption>Wax &amp; Web</figcaption>
+          <blockquote>
+            <p>Hi Avery and Jordan! It’s Wax &amp; Web, helping Karsen and Sarah with their wedding RSVPs. Could you let us know by May 1 if you’ll be joining them?</p>
+            <a href="demo.html?invite=Q7M4K9#reply">Open your RSVP</a>
+          </blockquote>
+        </figure>
+      </div>
+    </section>
+
+    <section class="home-handoff shell" aria-labelledby="handoff-heading">
+      <div class="story-intro">
+        <h2 id="handoff-heading">Leave the invitations to us</h2>
+        <p>Tell us what you like. We’ll design the website and paper invitation, set up the guest experience, and stay with you through the thank you.</p>
+      </div>
+      <div class="handoff-grid">
+        <div>
+          <h3>Your guest list in one place</h3>
+          <p>See who’s replied, edit a response yourself, and share meal counts and dietary notes with your planner or caterer.</p>
+        </div>
+        <div>
+          <h3>One link for the details</h3>
+          <p>Guests can check the dress code, addresses, hotels, itinerary, or even the link to your wedding Kahoot whenever they need it.</p>
+        </div>
+      </div>
+      <figure class="home-report">
+        <figcaption>Sample guest list</figcaption>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Guest</th><th scope="col">RSVP</th><th scope="col">Meal</th><th scope="col">Dietary notes</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Avery Morgan</th><td>Attending</td><td>Fish</td><td>No dairy</td></tr>
+              <tr><th scope="row">Jordan Morgan</th><td>Awaiting reply</td><td>—</td><td>—</td></tr>
+              <tr><th scope="row">Casey Ellis</th><td>Attending</td><td>Vegetarian</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <a class="text-link" href="demo.html?invite=Q7M4K9#planner">Try the sample dashboard <span aria-hidden="true">↗</span></a>
+      </figure>
+    </section>
 
     <section class="home-contact" aria-labelledby="contact-heading">
       <div class="shell">
         <h2 id="contact-heading">Let’s talk about your wedding</h2>
-        <a class="button" href="couples.html#inquiry">Book an intro call</a>
+        <div class="actions">
+          <a class="button" href="couples.html#inquiry">Book an intro call</a>
+          <a class="text-link" href="pricing.html">View pricing</a>
+        </div>
       </div>
     </section>
   </main>
+  <footer class="site-footer shell">
+    <a class="wordmark" href="./">Wax &amp; Web</a>
+    <nav aria-label="Footer navigation"><a href="pricing.html">Pricing</a><a href="planners.html">For planners &amp; venues</a></nav>
+  </footer>
 </body>
 </html>

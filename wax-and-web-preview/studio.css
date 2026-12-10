@@ -1,0 +1,222 @@
+.home-page {
+  --story-space: clamp(4.25rem, 8.8vw, 8.2rem);
+  --rose: #ead7cf;
+}
+.home-header nav { gap: .65rem clamp(.9rem, 2.75vw, 2.6rem); }
+
+.suite-figure { margin: 0; }
+.suite-backdrop { background: var(--rose); }
+.suite-composition {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  isolation: isolate;
+  padding-block: clamp(2.5rem, 5.5vw, 5.25rem) clamp(2.8rem, 6.3vw, 6.2rem);
+}
+.suite-laptop {
+  grid-area: 1 / 2 / 2 / 12;
+  width: min(100%, 53rem);
+  justify-self: center;
+  margin-bottom: clamp(1rem, 2.8vw, 2.75rem);
+}
+.laptop-screen {
+  padding: clamp(.35rem, .85vw, .7rem);
+  border-radius: clamp(.55rem, 1vw, .95rem) clamp(.55rem, 1vw, .95rem) .2rem .2rem;
+  background: #272422;
+  box-shadow: 0 10px 28px #453f3b35;
+}
+.laptop-screen img { display: block; width: 100%; height: auto; }
+.laptop-base {
+  position: relative;
+  width: 111%;
+  height: clamp(.5rem, 1.5vw, 1.05rem);
+  margin-inline: -5.5%;
+  border-radius: 0 0 55% 55% / 0 0 65% 65%;
+  background: #7b7571;
+  box-shadow: 0 .65rem 1.3rem #453f3b36, inset 0 -2px #453f3b;
+}
+.laptop-base::after {
+  position: absolute;
+  inset: 0 43% 56%;
+  background: #59524e;
+  border-radius: 0 0 .3rem .3rem;
+  content: "";
+}
+.suite-paper {
+  display: block;
+  grid-area: 1 / 1 / 2 / 4;
+  z-index: 1;
+  width: min(92%, 15.5rem);
+  height: auto;
+  justify-self: start;
+  transform: rotate(-5deg);
+  box-shadow: 0 .65rem 1.4rem #453f3b45;
+}
+.phone-frame {
+  overflow: hidden;
+  border: clamp(.22rem, .5vw, .42rem) solid #2c2927;
+  border-radius: clamp(.7rem, 1.55vw, 1.25rem);
+  background: var(--paper);
+  box-shadow: 0 .65rem 1.4rem #453f3b36;
+}
+.phone-frame > img { display: block; width: 100%; height: auto; }
+.suite-phone {
+  grid-area: 1 / 10 / 2 / 13;
+  z-index: 1;
+  width: min(85%, 13rem);
+  justify-self: end;
+}
+.suite-caption {
+  display: grid;
+  grid-template-columns: .85fr 1fr;
+  align-items: start;
+  gap: 1rem 3rem;
+  padding-block: clamp(2rem, 5vw, 4.65rem);
+}
+.suite-caption p, .story-copy p, .story-intro p, .handoff-grid p { color: var(--muted); }
+
+.journey-heading {
+  padding-block-start: var(--story-space);
+  text-align: center;
+}
+.journey-heading h2, .story-intro { max-width: 44rem; margin-inline: auto; }
+.story-row {
+  display: grid;
+  grid-template-columns: minmax(0, .83fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2.1rem, 7vw, 7.5rem);
+  padding-block: var(--story-space);
+}
+.save-story { padding-block: clamp(3.4rem, 6vw, 6rem) calc(var(--story-space) / 2); }
+.story-row-reversed { grid-template-columns: minmax(0, 1fr) minmax(0, .83fr); }
+.story-row-reversed .story-copy { grid-area: 1 / 2; }
+.story-row-reversed .story-image { grid-area: 1 / 1; }
+.story-copy h3, .qr-heading { font: 400 clamp(2rem, 4vw, 3.35rem)/1.08 var(--serif); }
+.story-copy p, .story-intro p { margin-top: 1.1rem; }
+.story-copy p { max-width: 42ch; }
+.story-image { min-width: 0; margin: 0; }
+.story-image img { display: block; width: 100%; height: auto; }
+.reply-story-image { max-width: 31rem; width: 100%; margin-inline: auto; }
+.story-band { background: var(--paper); }
+.thanks-preview-home {
+  margin: 0;
+  background: var(--ground);
+  text-align: center;
+  box-shadow: 2px 5px 15px #453f3b16;
+}
+.thanks-preview-home > img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.thanks-preview-home figcaption { padding: clamp(1.4rem, 3vw, 2.45rem) 1.25rem; }
+.thanks-preview-home figcaption p { margin: 0 auto .8rem; font: 400 clamp(1.45rem, 3vw, 2.3rem)/1.18 var(--serif); }
+
+.personal-story, .home-handoff { padding-block: var(--story-space); }
+.story-intro { text-align: center; }
+.story-intro p { margin-inline: auto; max-width: 52ch; }
+.personal-spread {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-items: center;
+  align-items: center;
+  gap: clamp(2.3rem, 7vw, 5.7rem);
+  max-width: 43rem;
+  margin: clamp(2.65rem, 6vw, 5rem) auto 0;
+}
+.qr-proof {
+  width: min(100%, 18rem);
+  padding: clamp(1.4rem, 3vw, 2.45rem) 1rem;
+  background: #f4efe4;
+  text-align: center;
+  transform: rotate(-3deg);
+  box-shadow: 3px 8px 24px #453f3b36;
+}
+.qr-proof p { margin: 0; }
+.qr-proof .qr-heading { margin-bottom: .45rem; font-size: clamp(1.55rem, 3.2vw, 2.1rem); }
+.qr-proof > a { display: inline-block; margin-block: .8rem .35rem; }
+.qr-proof img { display: block; width: clamp(6.5rem, 14vw, 9.25rem); height: auto; }
+.qr-proof .qr-code { margin-bottom: .45rem; font-size: 1.1rem; font-weight: 700; letter-spacing: .12em; }
+.qr-proof p:last-child { font-size: .86rem; }
+.personal-phone { width: min(100%, 14.2rem); }
+.sample-code-form {
+  width: min(100%, 26rem);
+  margin: clamp(2rem, 5vw, 3.5rem) auto 0;
+  text-align: center;
+}
+.sample-code-form > div { display: flex; gap: .55rem; margin-top: .65rem; }
+.sample-code-form input[name="invite"] { min-width: 0; margin: 0; text-align: left; text-transform: uppercase; }
+.sample-code-form button { flex: 0 0 auto; }
+
+.reminder-phone {
+  width: min(100%, 18.1rem);
+  margin: 0 auto;
+  padding: 1.65rem 1.15rem 2.45rem;
+  border-width: .4rem;
+  border-radius: 1.35rem;
+  background: #fff;
+  color: #292725;
+  font-size: .94rem;
+  line-height: 1.5;
+}
+.reminder-phone figcaption { margin-bottom: 1.45rem; text-align: center; font-weight: 650; }
+.reminder-phone blockquote { margin: 0 1.3rem 0 0; padding: .85rem .95rem; border-radius: .85rem .85rem .85rem .18rem; background: #edebe8; }
+.reminder-phone a { display: inline-block; margin-top: .45rem; color: #3f4d67; }
+
+.handoff-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.6rem, 5vw, 5rem);
+  max-width: 56rem;
+  margin: clamp(2.6rem, 5vw, 4.7rem) auto;
+}
+.handoff-grid p { margin-top: .65rem; }
+.home-report {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: clamp(1.1rem, 4.5vw, 2.55rem);
+  background: var(--paper);
+}
+.home-report figcaption { font: 400 clamp(1.45rem, 3vw, 2rem)/1.18 var(--serif); }
+.home-report table { margin-top: .65rem; font-size: .94rem; }
+.home-report tbody th { font-weight: 500; }
+.home-report tbody tr + tr { border-top: 1px solid #ddd9d2; }
+.home-report > a { display: inline-block; margin-top: .8rem; }
+.home-contact .actions { justify-content: center; margin-top: 1.65rem; }
+.home-contact .actions .button { margin-top: 0; }
+
+.pricing-page {
+  --serif: "Hedvig Letters Serif", Baskerville, Georgia, serif;
+}
+.pricing-main {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 8vw, 8rem);
+  align-items: start;
+  padding-block: clamp(3.8rem, 9vw, 8rem);
+}
+.pricing-main h1 { font-size: clamp(2.55rem, 5vw, 4.5rem); }
+.pricing-main .founding-price { margin-top: .6rem; font: 400 clamp(1.4rem, 2.8vw, 2rem)/1.2 var(--serif); }
+.pricing-main .actions { margin-block: 1.65rem 1.45rem; }
+.pricing-main p:not(.price, .founding-price) { color: var(--muted); }
+.pricing-main h2 { font-size: clamp(1.8rem, 3vw, 2.55rem); }
+.package-includes { margin: 1.15rem 0 1.65rem; padding-inline-start: 1.15em; }
+.package-includes li + li { margin-top: .63rem; }
+.founding-price { color: var(--ink); font-weight: 600; }
+
+@media (max-width: 45rem) {
+  .story-row, .suite-caption, .handoff-grid, .pricing-main { grid-template-columns: 1fr; }
+  .story-row-reversed .story-copy, .story-row-reversed .story-image { grid-area: auto; }
+  .story-copy, .story-image, .thanks-preview-home, .pricing-main > section { max-width: 34rem; width: 100%; margin-inline: auto; }
+  .save-story { padding-block-end: 0; }
+  .suite-composition { grid-template-columns: 1fr 1fr; justify-items: center; gap: 1rem; }
+  .suite-laptop { grid-area: 1 / 1 / 2 / 3; width: 88%; margin-bottom: 0; }
+  .suite-paper { grid-area: 2 / 1; width: min(76%, 12rem); justify-self: center; align-self: center; margin-top: -.25rem; }
+  .suite-phone { grid-area: 2 / 2; width: min(65%, 10.5rem); justify-self: center; margin-top: -.25rem; }
+}
+@media (max-width: 26rem) {
+  .home-header nav { justify-content: flex-end; gap: 0 .65rem; }
+  .home-header nav a { font-size: .76rem; }
+  .home-header .brand { gap: .25rem; font-size: .98rem; }
+  .home-header img { width: 1.5rem; }
+  .personal-spread { gap: .8rem; }
+  .qr-proof { padding: 1.2rem .55rem; transform: none; }
+  .qr-proof img { width: min(100%, 7.5rem); }
+  .sample-code-form input[name="invite"] { padding-inline: .5rem; }
+}

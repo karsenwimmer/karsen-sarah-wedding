@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wedding example | Wax &amp; Web</title>
-  <link rel="stylesheet" href="styles.css?v=4">
-  <script src="demo.js?v=3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=15">
+  <script src="demo.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -14,7 +14,7 @@
     <nav aria-label="Main navigation"><a href="couples.html">For couples</a><a href="planners.html">For planners &amp; venues</a></nav>
   </header>
   <main id="main" class="shell sample">
-    <h1>Clara <span class="amp">&amp;</span> Jules</h1>
+    <h1 id="sample-couple">Clara <span class="amp">&amp;</span> Jules</h1>
     <p>A sample wedding. You can try each stage without sending anything.</p>
     <fieldset class="stages">
       <legend class="sr-only">Choose a wedding stage</legend>
@@ -27,8 +27,8 @@
     <section class="demo-panel guest-panel" id="demo-save" aria-labelledby="save-title">
       <div>
         <h2 id="save-title">Save the date</h2>
-        <p>Saturday, June 12, 2027 · A wedding by the water</p>
-        <a class="text-link calendar-link" href="assets/clara-jules.ics" download>Add to calendar</a>
+        <p id="sample-date">Saturday, June 12, 2027 · A wedding by the water</p>
+        <a class="text-link calendar-link" id="sample-calendar" href="assets/clara-jules.ics" download>Add to calendar</a>
         <form id="contact-form">
           <label for="sample-email">Sample guest email</label>
           <input id="sample-email" type="email" value="alex@example.com" readonly>
@@ -45,8 +45,12 @@
     <section class="demo-panel guest-panel reply-panel" id="demo-reply" aria-labelledby="reply-title" hidden>
       <div>
         <h2 id="reply-title">Your invitation</h2>
-        <p>Alex Rivera · One guest</p>
+        <p id="reply-household">Alex Rivera · One guest</p>
         <form id="reply-form">
+          <div class="dietary-fields" id="reply-guest-field" hidden>
+            <label for="reply-guest">Who are you replying for?</label>
+            <select id="reply-guest" name="guest" disabled></select>
+          </div>
           <label for="attendance">Will you attend?</label>
           <select id="attendance" name="attendance" required>
             <option value="">Choose a response</option>
@@ -57,6 +61,7 @@
             <label for="meal">Meal choice</label>
             <select id="meal" name="meal" disabled>
               <option value="">Choose a meal</option>
+              <option>Fish</option>
               <option>Salmon</option>
               <option>Chicken</option>
               <option>Vegetarian</option>
@@ -72,8 +77,8 @@
       <div class="invitation-details">
         <h3>Wedding details</h3>
         <dl>
-          <div><dt>Locations</dt><dd>Ceremony at the Harbour Garden. Dinner and dancing at the Boathouse, Oakville.</dd></div>
-          <div><dt>Itinerary</dt><dd>3:30 pm ceremony<br>5:00 pm cocktails<br>6:00 pm dinner</dd></div>
+          <div><dt>Locations</dt><dd id="sample-locations">Ceremony at the Harbour Garden. Dinner and dancing at the Boathouse, Oakville.</dd></div>
+          <div><dt>Itinerary</dt><dd id="sample-itinerary">3:30 pm ceremony<br>5:00 pm cocktails<br>6:00 pm dinner</dd></div>
           <div><dt>Dress code</dt><dd>Cocktail attire</dd></div>
         </dl>
       </div>
@@ -96,19 +101,38 @@
 
     <section class="demo-panel" id="demo-planner" aria-labelledby="planner-demo-title" hidden>
       <h2 id="planner-demo-title">Guest list for Clara &amp; Jules</h2>
-      <dl class="counts" aria-label="Household counts">
+      <dl class="counts" aria-label="Guest counts">
         <div><dt>Attending</dt><dd id="count-attending">1</dd></div>
         <div><dt>Awaiting reply</dt><dd id="count-pending">2</dd></div>
         <div><dt>Declined</dt><dd id="count-declined">0</dd></div>
       </dl>
       <div class="table-scroll">
         <table>
-          <caption class="sr-only">Sample household responses</caption>
-          <thead><tr><th scope="col">Household</th><th scope="col">RSVP</th><th scope="col">Meal</th><th scope="col">Dietary notes</th></tr></thead>
+          <caption class="sr-only">Sample guest responses</caption>
+          <thead><tr><th scope="col">Guest</th><th scope="col">RSVP</th><th scope="col">Meal</th><th scope="col">Dietary notes</th></tr></thead>
           <tbody id="guest-rows"></tbody>
         </table>
       </div>
       <p id="reminder-summary" aria-live="polite"></p>
+      <details class="demo-edit">
+        <summary>Edit a sample guest</summary>
+        <form id="edit-guest-form">
+          <label for="edit-guest">Guest</label>
+          <select id="edit-guest" name="guest"></select>
+          <label for="edit-attendance">RSVP status</label>
+          <select id="edit-attendance" name="attendance">
+            <option value="pending">Awaiting reply</option>
+            <option value="attending">Attending</option>
+            <option value="declined">Declined</option>
+          </select>
+          <label for="edit-meal">Meal choice</label>
+          <select id="edit-meal" name="meal"></select>
+          <label for="edit-dietary">Dietary notes</label>
+          <textarea id="edit-dietary" name="dietary" rows="2" maxlength="180"></textarea>
+          <button class="button" type="submit">Save changes</button>
+          <p id="edit-status" class="form-status" role="status"></p>
+        </form>
+      </details>
       <div class="actions">
         <button class="button" id="download-report" type="button">Download sample CSV</button>
         <button class="text-action" id="reset-demo" type="button">Reset sample</button>
