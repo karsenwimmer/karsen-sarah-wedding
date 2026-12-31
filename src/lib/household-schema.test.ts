@@ -69,7 +69,7 @@ describe("household form parsing", () => {
 
     if (!parsed.success) {
       expect(parsed.error.flatten().fieldErrors.communicationConsent?.[0]).toBe(
-        "Please agree to receive wedding-related emails from Karsen and Sarah."
+        "Please agree to receive wedding-related emails from Sarah and Karsen."
       );
     }
   });

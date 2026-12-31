@@ -2,7 +2,8 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 import { submitMailingInformation } from "@/app/actions";
-import { MAX_HOUSEHOLD_MEMBERS } from "@/lib/household-schema";
+import { weddingConfig } from "@/config/wedding";
+import { emailConsentError, MAX_HOUSEHOLD_MEMBERS } from "@/lib/household-schema";
 import { initialMailingFormState } from "@/lib/mailing-form-state";
 
 const defaultCountry = "Canada";
@@ -257,8 +258,7 @@ export function MailingForm() {
     });
 
     if (!communicationConsent) {
-      nextErrors.communicationConsent =
-        "Please agree to receive wedding-related emails from Karsen and Sarah.";
+      nextErrors.communicationConsent = emailConsentError;
     }
 
     if (Object.keys(nextErrors).length) {
@@ -501,7 +501,7 @@ export function MailingForm() {
             required
             type="checkbox"
           />
-          <span>I agree to receive wedding-related emails from Karsen and Sarah.</span>
+          <span>I agree to receive wedding-related emails from {weddingConfig.couple.spokenName}.</span>
         </label>
         <FieldError message={displayedFieldErrors.communicationConsent} />
       </fieldset>

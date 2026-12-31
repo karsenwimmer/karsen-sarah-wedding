@@ -95,7 +95,7 @@ describe("confirmation email", () => {
       })
     );
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toMatchObject({
-      from: "Karsen & Sarah <wedding@thewimmers.ca>",
+      from: "Sarah & Karsen <wedding@thewimmers.ca>",
       reply_to: "reply@thewimmers.ca",
       subject: "We received your wedding mailing details",
       to: "karsen@example.com"

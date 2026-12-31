@@ -289,6 +289,21 @@ a {
   white-space: nowrap;
 }
 
+/* The custom initial follows the script baseline and leaves room for its top flourish. */
+.save-date-mark__sarah-initial {
+  display: inline-block;
+  width: 0.8532em;
+  height: 0.79em;
+  margin-right: -0.25em;
+  vertical-align: -0.13em;
+  overflow: visible;
+}
+
+.save-date-mark__accessible-initial {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
 .save-date-mark__amp {
   margin-inline: 0.12em 0.24em;
 }

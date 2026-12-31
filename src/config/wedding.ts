@@ -1,7 +1,13 @@
+const orderedNames = ["Sarah", "Karsen"] as const;
+const displayName = orderedNames.join(" & ");
+const spokenName = orderedNames.join(" and ");
+
 export const weddingConfig = {
   couple: {
-    firstNames: "Karsen & Sarah",
-    displayName: "Karsen & Sarah",
+    firstNames: displayName,
+    orderedNames,
+    displayName,
+    spokenName,
     initials: "K & S"
   },
   date: {
@@ -31,9 +37,9 @@ export const weddingConfig = {
     kahootUrl: null
   },
   social: {
-    title: "Karsen & Sarah - July 17, 2027",
+    title: `${displayName} - July 17, 2027`,
     description:
-      "Save the date for Karsen and Sarah's wedding celebration at Bronte Harbour.",
+      `Save the date for ${spokenName}'s wedding celebration at Bronte Harbour.`,
     image: "/images/bronte-harbour-watercolour.webp"
   },
   features: {

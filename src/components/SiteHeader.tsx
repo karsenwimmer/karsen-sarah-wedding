@@ -1,4 +1,5 @@
 import { SealMark } from "@/components/SealMark";
+import { weddingConfig } from "@/config/wedding";
 
 const navItems = [
   ["Home", "#home"],
@@ -10,7 +11,7 @@ const navItems = [
 export function SiteHeader() {
   return (
     <header className="site-header" aria-label="Primary navigation">
-      <a className="site-header__brand" href="#home" aria-label="Karsen and Sarah home">
+      <a className="site-header__brand" href="#home" aria-label={`${weddingConfig.couple.spokenName} home`}>
         <SealMark size={52} />
       </a>
       <nav className="site-header__nav">

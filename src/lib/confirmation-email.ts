@@ -1,3 +1,4 @@
+import { weddingConfig } from "@/config/wedding";
 import type { HouseholdSubmission } from "@/lib/household-schema";
 import {
   escapeHtml,
@@ -46,8 +47,8 @@ export function buildConfirmationEmail(input: HouseholdSubmission): EmailContent
   const otherPeopleText = otherPeople.length > 0 ? otherPeople.join("\n") : "None listed";
   const mailingAddress = addressLines(input).join("\n");
   const subject = "We received your wedding mailing details";
-  const preheader =
-    "Thank you for sharing your contact information for Karsen & Sarah's wedding.";
+  const { displayName } = weddingConfig.couple;
+  const preheader = `Thank you for sharing your contact information for ${displayName}'s wedding.`;
   const text = `Hi ${input.primaryFirstName},
 
 Thank you for sharing your household details for our wedding.
@@ -66,7 +67,7 @@ ${mailingAddress}
 
 If anything needs to be changed, please resubmit the form. The newest submission will be kept.
 
-Karsen & Sarah
+${displayName}
 07 - 17 - 27
 The Boathouse Restaurant & Event Venue
 Bronte Harbour · Oakville, Ontario
@@ -107,7 +108,7 @@ ${siteUrl()}`;
                   <p style="margin:16px 0 0;color:rgba(32,32,30,0.68);font-size:15px;font-style:italic;line-height:1.55;text-align:center;">If anything needs to be changed, please resubmit the form. The newest submission will be kept.</p>
                 </div>
                 <div style="margin:30px auto 0;padding:22px 0;border-top:1px solid rgba(178,154,104,0.42);border-bottom:1px solid rgba(178,154,104,0.32);">
-                  <p style="margin:0;color:#20201e;font-size:24px;line-height:1.35;">Karsen &amp; Sarah</p>
+                  <p style="margin:0;color:#20201e;font-size:24px;line-height:1.35;">${escapeHtml(displayName)}</p>
                   <p style="margin:8px 0 0;color:#4d5948;font-size:22px;line-height:1;">07 - 17 - 27</p>
                   <p style="margin:16px 0 0;color:rgba(32,32,30,0.72);font-size:16px;line-height:1.55;">The Boathouse Restaurant &amp; Event Venue<br>Bronte Harbour · Oakville, Ontario</p>
                 </div>
