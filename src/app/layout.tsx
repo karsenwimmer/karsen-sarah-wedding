@@ -50,7 +50,7 @@ export const metadata: Metadata = {
         url: weddingConfig.social.image,
         width: 1665,
         height: 968,
-        alt: "Watercolor view of Bronte Harbour for Karsen and Sarah's wedding."
+        alt: `Watercolor view of Bronte Harbour for ${weddingConfig.couple.spokenName}'s wedding.`
       }
     ],
     locale: "en_CA",

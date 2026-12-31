@@ -54,11 +54,11 @@ function foldIcsLine(line: string) {
 }
 
 export const calendarEvent: CalendarEvent = {
-  title: "Karsen & Sarah's Wedding",
+  title: `${weddingConfig.couple.displayName}'s Wedding`,
   startDate: weddingConfig.date.iso.slice(0, 10),
   endDate: addDays(weddingConfig.date.iso.slice(0, 10), 1),
   location: `${weddingConfig.venue.reception}, ${weddingConfig.venue.receptionLocation.replace(" · ", ", ")}`,
-  description: `Save the date for Karsen and Sarah's wedding celebration. Formal invitation and RSVP details will follow. ${weddingConfig.links.websiteUrl}`,
+  description: `Save the date for ${weddingConfig.couple.spokenName}'s wedding celebration. Formal invitation and RSVP details will follow. ${weddingConfig.links.websiteUrl}`,
   url: weddingConfig.links.websiteUrl
 };
 

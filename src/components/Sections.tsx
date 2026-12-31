@@ -105,7 +105,7 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="site-footer__rule" />
-      <p>Karsen & Sarah</p>
+      <p>{weddingConfig.couple.displayName}</p>
       <p>{weddingConfig.date.label} · Bronte Harbour</p>
     </footer>
   );

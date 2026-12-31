@@ -1,4 +1,7 @@
 import { z } from "zod";
+import { weddingConfig } from "@/config/wedding";
+
+export const emailConsentError = `Please agree to receive wedding-related emails from ${weddingConfig.couple.spokenName}.`;
 
 export const MAX_HOUSEHOLD_MEMBERS = 12;
 
@@ -41,7 +44,7 @@ export const householdSubmissionSchema = z.object({
   country: requiredText("Country", 80).default("Canada"),
   notes: optionalText(1000),
   communicationConsent: z.literal(true, {
-    error: "Please agree to receive wedding-related emails from Karsen and Sarah."
+    error: emailConsentError
   }),
   members: z
     .array(memberSchema)

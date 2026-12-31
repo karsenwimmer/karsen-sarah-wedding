@@ -31,7 +31,7 @@ describe("calendar links", () => {
     expect(ics).toContain("BEGIN:VCALENDAR");
     expect(ics).toContain("DTSTART;VALUE=DATE:20270717");
     expect(ics).toContain("DTEND;VALUE=DATE:20270718");
-    expect(ics).toContain("SUMMARY:Karsen & Sarah's Wedding");
+    expect(ics).toContain("SUMMARY:Sarah & Karsen's Wedding");
     expect(ics).toContain("END:VCALENDAR");
   });
 
