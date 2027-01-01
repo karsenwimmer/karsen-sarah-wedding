@@ -5,6 +5,7 @@ import { AdminDeleteHousehold } from "@/components/AdminDeleteHousehold";
 import { AdminHouseholdForm } from "@/components/AdminHouseholdForm";
 import { hasAdminSession } from "@/lib/admin-auth";
 import { getAdminHousehold } from "@/lib/admin-data";
+import { adminListHref, readAdminListQuery } from "@/lib/admin-list";
 
 export const dynamic = "force-dynamic";
 
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
 
 type EditAdminHouseholdPageProps = {
   params: Promise<{ id: string }>;
-  searchParams?: Promise<{ notice?: string }>;
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
 };
 
 export default async function EditAdminHouseholdPage({
@@ -36,12 +37,14 @@ export default async function EditAdminHouseholdPage({
     notFound();
   }
 
-  const notice = (await searchParams)?.notice;
+  const query = await searchParams;
+  const notice = query?.notice;
+  const listQuery = readAdminListQuery(query?.list);
 
   return (
     <main className="admin-shell">
       <header className="admin-editor-hero">
-        <Link className="admin-back-link" href="/admin">
+        <Link className="admin-back-link" href={adminListHref(listQuery)}>
           ← Invitation list
         </Link>
         <p className="admin-kicker">Wedding admin</p>
@@ -55,8 +58,8 @@ export default async function EditAdminHouseholdPage({
         </div>
       ) : null}
 
-      <AdminHouseholdForm household={household} />
-      <AdminDeleteHousehold householdId={household.id} householdName={household.householdName} />
+      <AdminHouseholdForm household={household} listQuery={listQuery} />
+      <AdminDeleteHousehold householdId={household.id} householdName={household.householdName} listQuery={listQuery} />
     </main>
   );
 }

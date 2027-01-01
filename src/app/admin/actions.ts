@@ -17,6 +17,7 @@ import {
   deleteAdminHousehold as deleteAdminHouseholdRecord,
   saveAdminHousehold
 } from "@/lib/admin-data";
+import { adminHouseholdHref, adminListHref, readAdminListQuery } from "@/lib/admin-list";
 
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -89,7 +90,7 @@ export async function createAdminHousehold(
   }
 
   revalidatePath("/admin");
-  redirect(`/admin/households/${householdId}?notice=created`);
+  redirect(adminHouseholdHref(householdId, readAdminListQuery(formData.get("list")), "created"));
 }
 
 export async function updateAdminHousehold(
@@ -125,7 +126,7 @@ export async function updateAdminHousehold(
 
   revalidatePath("/admin");
   revalidatePath(`/admin/households/${householdId}`);
-  redirect(`/admin/households/${householdId}?notice=updated`);
+  redirect(adminHouseholdHref(householdId, readAdminListQuery(formData.get("list")), "updated"));
 }
 
 export async function deleteAdminHousehold(
@@ -171,5 +172,5 @@ export async function deleteAdminHousehold(
   }
 
   revalidatePath("/admin");
-  redirect("/admin?notice=deleted");
+  redirect(adminListHref(readAdminListQuery(formData.get("list")), "deleted"));
 }

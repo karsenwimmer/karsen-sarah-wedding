@@ -43,6 +43,8 @@ const household: AdminHousehold = {
   invitationSource: "save_the_date",
   invitationStatus: "needs_review",
   invitationPackage: "full_celebration",
+  guestListSection: null,
+  saveTheDateStatus: null,
   missingInformation: [],
   createdAt: "2026-09-01T12:00:00.000Z",
   updatedAt: "2026-09-02T12:00:00.000Z",
@@ -70,6 +72,8 @@ const input: AdminHouseholdInput = {
   invitationSource: "manual",
   invitationStatus: "needs_review",
   invitationPackage: "full_celebration",
+  guestListSection: null,
+  saveTheDateStatus: null,
   members: [{ firstName: "Alex", lastName: "Smith" }]
 };
 
@@ -97,7 +101,7 @@ describe("admin household data", () => {
       "ea329a88-d026-4314-99ac-de3bd9fffe7d"
     );
     expect(rpc).toHaveBeenCalledWith(
-      "admin_save_household",
+      "admin_save_invitation_household",
       expect.objectContaining({
         p_household_id: null,
         p_members: [{ first_name: "Alex", last_name: "Smith" }]
@@ -125,6 +129,7 @@ describe("admin household data", () => {
 
   it("searches across household and member names", () => {
     expect(filterAdminHouseholds([household], { query: "Jordan" })).toEqual([household]);
+    expect(filterAdminHouseholds([household], { query: " jordan smith " })).toEqual([household]);
     expect(filterAdminHouseholds([household], { query: "Not invited" })).toEqual([]);
   });
 

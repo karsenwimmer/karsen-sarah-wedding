@@ -4,10 +4,30 @@ import { MAX_HOUSEHOLD_MEMBERS, normalizeEmail, normalizePostalZip } from "@/lib
 export const invitationSources = ["save_the_date", "manual", "bulk_church"] as const;
 export const invitationStatuses = ["needs_review", "ready", "invitation_sent"] as const;
 export const invitationPackages = ["church_celebration", "full_celebration"] as const;
+export const guestListSections = ["karsen_family", "sarah_family", "friends", "family_friends", "uncategorized"] as const;
+export const saveTheDateStatuses = ["submitted", "partly_listed", "listed_on_another_form", "possible_match", "no_match_found"] as const;
 
 export type InvitationSource = (typeof invitationSources)[number];
 export type InvitationStatus = (typeof invitationStatuses)[number];
 export type InvitationPackage = (typeof invitationPackages)[number];
+export type GuestListSection = (typeof guestListSections)[number];
+export type SaveTheDateStatus = (typeof saveTheDateStatuses)[number];
+
+export const guestListSectionLabels: Record<GuestListSection, string> = {
+  karsen_family: "Karsen’s family",
+  sarah_family: "Sarah’s family",
+  friends: "Friends",
+  family_friends: "Family friends",
+  uncategorized: "Uncategorized"
+};
+
+export const saveTheDateStatusLabels: Record<SaveTheDateStatus, string> = {
+  submitted: "Submitted",
+  partly_listed: "Partly listed",
+  listed_on_another_form: "Listed on another form",
+  possible_match: "Possible match",
+  no_match_found: "No match found"
+};
 
 export const invitationSourceLabels: Record<InvitationSource, string> = {
   save_the_date: "Save the Date",
@@ -45,7 +65,7 @@ const optionalEmail = z
 
 const memberSchema = z.object({
   firstName: requiredText("First name", 80),
-  lastName: requiredText("Last name", 80)
+  lastName: z.string().trim().max(80, "Last name must be 80 characters or fewer.")
 });
 
 export const adminHouseholdSchema = z
@@ -65,6 +85,8 @@ export const adminHouseholdSchema = z
     invitationSource: z.enum(invitationSources),
     invitationStatus: z.enum(invitationStatuses),
     invitationPackage: z.enum(invitationPackages),
+    guestListSection: z.enum(guestListSections).nullable(),
+    saveTheDateStatus: z.enum(saveTheDateStatuses).nullable(),
     members: z
       .array(memberSchema)
       .min(1, "Add at least one invited person.")
@@ -127,6 +149,8 @@ export function parseAdminHouseholdFormData(formData: FormData) {
     invitationSource: readString(formData, "invitationSource"),
     invitationStatus: readString(formData, "invitationStatus"),
     invitationPackage: readString(formData, "invitationPackage"),
+    guestListSection: readString(formData, "guestListSection") || null,
+    saveTheDateStatus: readString(formData, "saveTheDateStatus") || null,
     members: readMembers(formData)
   };
 

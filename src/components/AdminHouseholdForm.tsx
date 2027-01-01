@@ -7,15 +7,20 @@ import {
   updateAdminHousehold
 } from "@/app/admin/actions";
 import {
+  guestListSectionLabels,
+  guestListSections,
   invitationPackageLabels,
   invitationPackages,
   invitationSourceLabels,
   invitationSources,
   invitationStatusLabels,
-  invitationStatuses
+  invitationStatuses,
+  saveTheDateStatusLabels,
+  saveTheDateStatuses
 } from "@/lib/admin-household-schema";
 import { initialAdminHouseholdFormState } from "@/lib/admin-household-form-state";
 import type { AdminHousehold } from "@/lib/admin-data";
+import { adminListHref } from "@/lib/admin-list";
 import { MAX_HOUSEHOLD_MEMBERS } from "@/lib/household-schema";
 
 type MemberRow = {
@@ -42,7 +47,10 @@ function inputErrorAttributes(error: string | undefined, errorId: string) {
     : {};
 }
 
-export function AdminHouseholdForm({ household }: { household?: AdminHousehold }) {
+export function AdminHouseholdForm({ household, listQuery }: {
+  household?: AdminHousehold;
+  listQuery?: string;
+}) {
   const action = household
     ? updateAdminHousehold.bind(null, household.id)
     : createAdminHousehold;
@@ -51,6 +59,7 @@ export function AdminHouseholdForm({ household }: { household?: AdminHousehold }
     initialAdminHouseholdFormState
   );
   const nextMemberKey = useRef(household?.members.length ?? 1);
+  const isOnGuestList = !household || Boolean(household.guestListSection);
   const [members, setMembers] = useState<MemberRow[]>(
     household?.members.length
       ? household.members.map((member, index) => ({ key: index, ...member }))
@@ -84,6 +93,7 @@ export function AdminHouseholdForm({ household }: { household?: AdminHousehold }
   return (
     <form className="admin-editor" action={formAction}>
       <input name="memberCount" type="hidden" value={members.length} readOnly />
+      {listQuery ? <input name="list" type="hidden" value={listQuery} /> : null}
 
       {state.status === "error" ? (
         <div className="admin-form-message admin-form-message--error" role="alert">
@@ -140,6 +150,27 @@ export function AdminHouseholdForm({ household }: { household?: AdminHousehold }
               ))}
             </select>
           </label>
+          {isOnGuestList ? (
+            <>
+              <label className="admin-field">
+                <span>Guest list section</span>
+                <select defaultValue={household?.guestListSection ?? "uncategorized"} name="guestListSection">
+                  {guestListSections.map((section) => (
+                    <option key={section} value={section}>{guestListSectionLabels[section]}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="admin-field">
+                <span>Save the Date status</span>
+                <select defaultValue={household?.saveTheDateStatus ?? ""} name="saveTheDateStatus">
+                  <option value="">Not reviewed</option>
+                  {saveTheDateStatuses.map((status) => (
+                    <option key={status} value={status}>{saveTheDateStatusLabels[status]}</option>
+                  ))}
+                </select>
+              </label>
+            </>
+          ) : null}
         </div>
 
         <fieldset className="admin-package-options">
@@ -207,14 +238,13 @@ export function AdminHouseholdForm({ household }: { household?: AdminHousehold }
                   />
                 </label>
                 <label className="admin-field">
-                  <span>Last name *</span>
+                  <span>Last name</span>
                   <input
                     maxLength={80}
                     name={`members.${index}.lastName`}
                     onChange={(event) =>
                       updateMember(member.key, "lastName", event.currentTarget.value)
                     }
-                    required
                     value={member.lastName}
                     {...inputErrorAttributes(lastNameError, `members-${index}-lastName-error`)}
                   />
@@ -393,7 +423,7 @@ export function AdminHouseholdForm({ household }: { household?: AdminHousehold }
       </section>
 
       <div className="admin-editor__actions">
-        <Link className="button button--secondary" href="/admin">
+        <Link className="button button--secondary" href={adminListHref(listQuery)}>
           Cancel
         </Link>
         <button className="button button--primary" disabled={pending} type="submit">
