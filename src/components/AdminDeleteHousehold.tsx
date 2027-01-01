@@ -7,11 +7,13 @@ import { initialAdminHouseholdFormState } from "@/lib/admin-household-form-state
 type AdminDeleteHouseholdProps = {
   householdId: string;
   householdName: string;
+  listQuery?: string;
 };
 
 export function AdminDeleteHousehold({
   householdId,
-  householdName
+  householdName,
+  listQuery
 }: AdminDeleteHouseholdProps) {
   const [isConfirming, setIsConfirming] = useState(false);
   const [confirmation, setConfirmation] = useState("");
@@ -43,6 +45,7 @@ export function AdminDeleteHousehold({
         </button>
       ) : (
         <form className="admin-delete-confirmation" action={formAction}>
+          {listQuery ? <input name="list" type="hidden" value={listQuery} /> : null}
           <label className="admin-field">
             <span>
               Enter <strong>{householdName}</strong> to confirm

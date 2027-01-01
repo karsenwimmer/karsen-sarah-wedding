@@ -1,14 +1,17 @@
 import { hasAdminSession } from "@/lib/admin-auth";
+import { guestListSectionLabels } from "@/lib/admin-household-schema";
 import type {
   AdminHouseholdInput,
+  GuestListSection,
   InvitationPackage,
   InvitationSource,
-  InvitationStatus
+  InvitationStatus,
+  SaveTheDateStatus
 } from "@/lib/admin-household-schema";
 import { createSupabaseAdminClient } from "@/lib/supabase-admin";
 
 const householdSelect =
-  "id, household_name, primary_first_name, primary_last_name, primary_email, primary_phone, street_address, unit, city, province_state, postal_zip, country, notes, internal_notes, confirmation_email_status, couple_notification_status, last_email_error, physical_invitation_sent, invitation_source, invitation_status, invitation_package, created_at, updated_at";
+  "id, household_name, primary_first_name, primary_last_name, primary_email, primary_phone, street_address, unit, city, province_state, postal_zip, country, notes, internal_notes, confirmation_email_status, couple_notification_status, last_email_error, physical_invitation_sent, invitation_source, invitation_status, invitation_package, guest_list_section, save_the_date_status, created_at, updated_at";
 
 type HouseholdRow = {
   id: string;
@@ -32,6 +35,8 @@ type HouseholdRow = {
   invitation_source: InvitationSource;
   invitation_status: InvitationStatus;
   invitation_package: InvitationPackage;
+  guest_list_section: GuestListSection | null;
+  save_the_date_status: SaveTheDateStatus | null;
   created_at: string;
   updated_at: string;
 };
@@ -72,18 +77,12 @@ export type AdminHousehold = {
   invitationSource: InvitationSource;
   invitationStatus: InvitationStatus;
   invitationPackage: InvitationPackage;
+  guestListSection: GuestListSection | null;
+  saveTheDateStatus: SaveTheDateStatus | null;
   missingInformation: string[];
   createdAt: string;
   updatedAt: string;
   members: AdminHouseholdMember[];
-};
-
-export type AdminDashboardData = {
-  households: AdminHousehold[];
-  totalHouseholds: number;
-  totalGuests: number;
-  needsReview: number;
-  readyToInvite: number;
 };
 
 function addressFor(row: HouseholdRow) {
@@ -146,6 +145,8 @@ function mapHousehold(row: HouseholdRow, members: HouseholdMemberRow[]): AdminHo
     invitationSource: row.invitation_source,
     invitationStatus: row.invitation_status,
     invitationPackage: row.invitation_package,
+    guestListSection: row.guest_list_section,
+    saveTheDateStatus: row.save_the_date_status,
     missingInformation: missingInformationFor(row, members),
     createdAt: row.created_at,
     updatedAt: row.updated_at,
@@ -189,7 +190,7 @@ async function getMembersByHousehold(householdIds: string[]) {
   return membersByHousehold;
 }
 
-export async function getAdminDashboardData(): Promise<AdminDashboardData> {
+export async function getAdminHouseholds(): Promise<AdminHousehold[]> {
   await requireAdminAccess();
 
   const supabase = createSupabaseAdminClient();
@@ -206,19 +207,9 @@ export async function getAdminDashboardData(): Promise<AdminDashboardData> {
   const membersByHousehold = await getMembersByHousehold(
     householdRows.map((household) => household.id)
   );
-  const households = householdRows.map((household) =>
+  return householdRows.map((household) =>
     mapHousehold(household, membersByHousehold.get(household.id) ?? [])
   );
-
-  return {
-    households,
-    totalHouseholds: households.length,
-    totalGuests: households.reduce((total, household) => total + household.members.length, 0),
-    needsReview: households.filter((household) => household.invitationStatus === "needs_review")
-      .length,
-    readyToInvite: households.filter((household) => household.invitationStatus === "ready")
-      .length
-  };
 }
 
 export async function getAdminHousehold(id: string): Promise<AdminHousehold | null> {
@@ -255,7 +246,7 @@ export async function saveAdminHousehold(
   await requireAdminAccess();
 
   const supabase = createSupabaseAdminClient();
-  const { data, error } = await supabase.rpc("admin_save_household", {
+  const { data, error } = await supabase.rpc("admin_save_invitation_household", {
     p_household_id: householdId,
     p_household: {
       household_name: input.householdName,
@@ -273,7 +264,9 @@ export async function saveAdminHousehold(
       internal_notes: input.internalNotes,
       invitation_source: input.invitationSource,
       invitation_status: input.invitationStatus,
-      invitation_package: input.invitationPackage
+      invitation_package: input.invitationPackage,
+      guest_list_section: input.guestListSection,
+      save_the_date_status: input.saveTheDateStatus
     },
     p_members: input.members.map((member) => ({
       first_name: member.firstName,
@@ -348,8 +341,9 @@ export function filterAdminHouseholds(
       household.primaryName,
       household.primaryEmail,
       household.primaryPhone,
+      household.guestListSection && guestListSectionLabels[household.guestListSection],
       ...household.address,
-      ...household.members.flatMap((member) => [member.firstName, member.lastName])
+      ...household.members.map((member) => `${member.firstName} ${member.lastName}`)
     ]
       .filter(Boolean)
       .join(" ")

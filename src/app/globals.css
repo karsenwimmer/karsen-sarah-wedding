@@ -1226,13 +1226,189 @@ html[data-envelope-intro="revealing"] .hero__details::before {
   text-underline-offset: 0.2em;
 }
 
-.admin-results-count {
+.admin-list-toolbar {
   width: min(1180px, 100%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
   margin: 0 auto 0.85rem;
+}
+
+.admin-results-count {
   color: rgb(32 32 30 / 0.6);
   font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.04em;
+}
+
+.admin-view-switch {
+  display: inline-flex;
+  gap: 0.2rem;
+  border: 1px solid rgb(77 89 72 / 0.25);
+  border-radius: 7px;
+  padding: 0.2rem;
+  background: var(--paper);
+}
+
+.admin-view-switch a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding-inline: 0.72rem;
+  border-radius: 4px;
+  color: var(--botanical);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.admin-view-switch a:hover {
+  background: #f0f1e9;
+}
+
+.admin-view-switch a[aria-current="page"] {
+  background: var(--botanical);
+  color: #fff;
+}
+
+.admin-sheet {
+  max-height: 72vh;
+  overflow: auto;
+  border: 1px solid #d2d6ca;
+  border-radius: 8px;
+  background: #fffdf7;
+}
+
+.admin-sheet:focus-visible,
+.admin-sheet a:focus-visible,
+.admin-view-switch a:focus-visible {
+  outline: 2px solid var(--botanical);
+  outline-offset: -2px;
+}
+
+.admin-sheet table {
+  width: 100%;
+  min-width: 68rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  color: var(--ink);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.admin-sheet__group-col { width: 16%; }
+.admin-sheet__names-col { width: 15.5%; }
+.admin-sheet__count-col { width: 7.5%; }
+.admin-sheet__address-col { width: 18.5%; }
+.admin-sheet__source-col,
+.admin-sheet__status-col,
+.admin-sheet__updated-col { width: 10%; }
+.admin-sheet__package-col { width: 12.5%; }
+
+.admin-sheet th,
+.admin-sheet td {
+  border-block-end: 1px solid #dedfd6;
+  border-inline-end: 1px solid #dedfd6;
+  padding: 0.65rem 0.7rem;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.admin-sheet tr > :last-child { border-inline-end: 0; }
+.admin-sheet tbody tr:last-child > * { border-block-end: 0; }
+
+.admin-sheet thead th {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  border-block-end-color: #bdc7b5;
+  background: #e5ebdf;
+  color: #344232;
+  font-size: 0.8rem;
+  font-weight: 750;
+}
+
+.admin-sheet thead a {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: fit-content;
+  white-space: nowrap;
+}
+
+.admin-sheet thead a:hover,
+.admin-sheet tbody th a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.admin-sheet thead a span {
+  color: #576551;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.admin-sheet thead a .admin-sheet__sort--active { color: var(--ink); }
+
+.admin-sheet tbody tr { --sheet-cell: #fffdf7; }
+.admin-sheet tbody tr:nth-child(even) { --sheet-cell: #f6f7ef; }
+.admin-sheet tbody tr:focus-within,
+.admin-sheet tbody tr:hover { --sheet-cell: #eef1e7; }
+.admin-sheet tbody tr > * { background: var(--sheet-cell); }
+
+.admin-sheet tr > :first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  border-inline-end-color: #bdc7b5;
+}
+
+.admin-sheet thead tr > :first-child { z-index: 3; }
+
+.admin-sheet tbody th a {
+  color: #364f35;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #9aa994;
+  text-underline-offset: 0.18em;
+}
+
+.admin-sheet .admin-sheet__count {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-sheet__missing { color: #626259; }
+
+.admin-sheet__section {
+  display: block;
+  margin-top: 0.25rem;
+  color: #626259;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.admin-roster-switch {
+  width: min(1180px, 100%);
+  margin: 0 auto 1rem;
+}
+
+.admin-sheet__status {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 0.14rem 0.38rem;
+  color: #344b35;
+  background: #e3ecde;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.admin-sheet__status--needs_review {
+  color: #724c20;
+  background: #f4e9ce;
 }
 
 .admin-household {
@@ -2027,12 +2203,15 @@ html[data-envelope-intro="revealing"] .hero__details::before {
     display: grid;
   }
 
-  .admin-stats,
   .admin-household__grid,
   .admin-filters,
   .admin-form-grid,
   .admin-member-row {
     grid-template-columns: 1fr;
+  }
+
+  .admin-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .admin-hero__actions,

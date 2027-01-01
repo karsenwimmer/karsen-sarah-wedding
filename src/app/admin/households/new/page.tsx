@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AdminHouseholdForm } from "@/components/AdminHouseholdForm";
 import { hasAdminSession } from "@/lib/admin-auth";
+import { adminListHref, readAdminListQuery } from "@/lib/admin-list";
 
 export const dynamic = "force-dynamic";
 
@@ -14,15 +15,19 @@ export const metadata: Metadata = {
   }
 };
 
-export default async function NewAdminHouseholdPage() {
+export default async function NewAdminHouseholdPage({ searchParams }: {
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
+}) {
   if (!(await hasAdminSession())) {
     redirect("/admin");
   }
 
+  const listQuery = readAdminListQuery((await searchParams)?.list);
+
   return (
     <main className="admin-shell">
       <header className="admin-editor-hero">
-        <Link className="admin-back-link" href="/admin">
+        <Link className="admin-back-link" href={adminListHref(listQuery)}>
           ← Invitation list
         </Link>
         <p className="admin-kicker">Wedding admin</p>
@@ -32,7 +37,7 @@ export default async function NewAdminHouseholdPage() {
           later.
         </p>
       </header>
-      <AdminHouseholdForm />
+      <AdminHouseholdForm listQuery={listQuery} />
     </main>
   );
 }

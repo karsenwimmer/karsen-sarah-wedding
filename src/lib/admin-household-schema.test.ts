@@ -54,6 +54,16 @@ describe("admin household form parsing", () => {
     expect(parsed.success).toBe(false);
   });
 
+  it("keeps a guest with a pending surname editable on the official list", () => {
+    const parsed = parseAdminHouseholdFormData(formData({
+      guestListSection: "friends",
+      saveTheDateStatus: "partly_listed",
+      "members.1.lastName": ""
+    }));
+
+    expect(parsed.success && parsed.data.members[1].lastName).toBe("");
+  });
+
   it("rejects duplicate invited people", () => {
     const parsed = parseAdminHouseholdFormData(
       formData({

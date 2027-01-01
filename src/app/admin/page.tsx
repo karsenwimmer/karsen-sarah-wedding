@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { loginAdmin, logoutAdmin } from "@/app/admin/actions";
+import { AdminInvitationSheet } from "@/components/AdminInvitationSheet";
 import { hasAdminSession, isAdminConfigured } from "@/lib/admin-auth";
 import {
   invitationPackageLabels,
@@ -13,9 +14,10 @@ import {
 } from "@/lib/admin-household-schema";
 import {
   filterAdminHouseholds,
-  getAdminDashboardData,
+  getAdminHouseholds,
   type AdminHousehold
 } from "@/lib/admin-data";
+import { adminHouseholdHref, adminListHref, readAdminSort, sortAdminHouseholds } from "@/lib/admin-list";
 
 export const dynamic = "force-dynamic";
 
@@ -28,13 +30,7 @@ export const metadata: Metadata = {
 };
 
 type AdminPageProps = {
-  searchParams?: Promise<{
-    error?: string;
-    package?: string;
-    q?: string;
-    status?: string;
-    notice?: string;
-  }>;
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
 };
 
 function formatDate(value: string) {
@@ -82,7 +78,7 @@ function LoginPanel({ hasError }: { hasError: boolean }) {
   );
 }
 
-function HouseholdCard({ household }: { household: AdminHousehold }) {
+function HouseholdCard({ household, listQuery }: { household: AdminHousehold; listQuery: string }) {
   return (
     <article className="admin-household">
       <div className="admin-household__header">
@@ -95,7 +91,7 @@ function HouseholdCard({ household }: { household: AdminHousehold }) {
           <span className={`admin-status admin-status--${household.invitationStatus}`}>
             {invitationStatusLabels[household.invitationStatus]}
           </span>
-          <Link className="button button--secondary" href={`/admin/households/${household.id}`}>
+          <Link className="button button--secondary" href={adminHouseholdHref(household.id, listQuery)}>
             Edit household
           </Link>
         </div>
@@ -162,19 +158,49 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
     return <LoginPanel hasError={params?.error === "1"} />;
   }
 
-  const dashboard = await getAdminDashboardData();
+  const allHouseholds = await getAdminHouseholds();
+  const official = allHouseholds.filter((household) => household.guestListSection);
+  const other = allHouseholds.filter((household) => !household.guestListSection);
+  const defaultRoster = official.length || !other.length ? "official" : "submissions";
+  const roster = params?.roster === "official" || params?.roster === "submissions"
+    ? params.roster
+    : defaultRoster;
+  const visibleRoster = roster === "official" ? official : other;
   const selectedPackage = invitationPackages.includes(params?.package as InvitationPackage)
     ? (params?.package as InvitationPackage)
     : "all";
   const selectedStatus = invitationStatuses.includes(params?.status as InvitationStatus)
     ? (params?.status as InvitationStatus)
     : "all";
-  const filteredHouseholds = filterAdminHouseholds(dashboard.households, {
-    query: params?.q,
+  const query = typeof params?.q === "string" ? params.q : "";
+  const view = params?.view === "cards" ? "cards" : "sheet";
+  const sort = readAdminSort(typeof params?.sort === "string" ? params.sort : undefined);
+  const households = sortAdminHouseholds(filterAdminHouseholds(visibleRoster, {
+    query,
     invitationPackage: selectedPackage,
     invitationStatus: selectedStatus
-  });
-  const hasFilters = Boolean(params?.q || selectedPackage !== "all" || selectedStatus !== "all");
+  }), sort);
+
+  const listParams = new URLSearchParams();
+  if (query) listParams.set("q", query);
+  if (selectedPackage !== "all") listParams.set("package", selectedPackage);
+  if (selectedStatus !== "all") listParams.set("status", selectedStatus);
+  const filters = listParams.toString();
+  if (sort !== "updated-desc") listParams.set("sort", sort);
+  if (roster !== defaultRoster) listParams.set("roster", roster);
+
+  const sheetHref = adminListHref(listParams.toString());
+  listParams.set("view", "cards");
+  const cardsHref = adminListHref(listParams.toString());
+  if (view === "sheet") listParams.delete("view");
+  const listQuery = listParams.toString();
+  const clearParams = new URLSearchParams(listQuery);
+  for (const field of ["q", "package", "status"]) clearParams.delete(field);
+  const rosterParams = new URLSearchParams(clearParams);
+  rosterParams.set("roster", "official");
+  const officialHref = adminListHref(rosterParams.toString());
+  rosterParams.set("roster", "submissions");
+  const submissionsHref = adminListHref(rosterParams.toString());
 
   return (
     <main className="admin-shell">
@@ -182,14 +208,10 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
         <div>
           <p className="admin-kicker">Wedding admin</p>
           <h1>Invitation list</h1>
-          <p>
-            Review Save the Date submissions, correct household information and add missing
-            invitees before generating access codes.
-          </p>
         </div>
         <div className="admin-hero__actions">
-          <Link className="button button--primary" href="/admin/households/new">
-            Add household
+          <Link className="button button--primary" href={adminHouseholdHref("new", listQuery)}>
+            Add invitation group
           </Link>
           <form action={logoutAdmin}>
             <button className="button button--secondary" type="submit">
@@ -205,30 +227,44 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
         </div>
       ) : null}
 
+      <div className="admin-roster-switch">
+        <nav aria-label="Guest records" className="admin-view-switch">
+          <Link aria-current={roster === "official" ? "page" : undefined} href={officialHref}>
+            Official guest list
+          </Link>
+          <Link aria-current={roster === "submissions" ? "page" : undefined} href={submissionsHref}>
+            Original submissions
+          </Link>
+        </nav>
+      </div>
+
       <section className="admin-stats" aria-label="Invitation list summary">
         <div>
-          <span>{dashboard.totalHouseholds}</span>
+          <span>{visibleRoster.length}</span>
           <p>Households</p>
         </div>
         <div>
-          <span>{dashboard.totalGuests}</span>
+          <span>{visibleRoster.reduce((total, household) => total + household.members.length, 0)}</span>
           <p>Invited people</p>
         </div>
         <div>
-          <span>{dashboard.needsReview}</span>
+          <span>{visibleRoster.filter((household) => household.invitationStatus === "needs_review").length}</span>
           <p>Need review</p>
         </div>
         <div>
-          <span>{dashboard.readyToInvite}</span>
+          <span>{visibleRoster.filter((household) => household.invitationStatus === "ready").length}</span>
           <p>Ready</p>
         </div>
       </section>
 
-      <form className="admin-filters" method="get">
+      <form action="/admin" className="admin-filters" key={filters} method="get">
+        {roster !== defaultRoster ? <input name="roster" type="hidden" value={roster} /> : null}
+        {view === "cards" ? <input name="view" type="hidden" value={view} /> : null}
+        {sort !== "updated-desc" ? <input name="sort" type="hidden" value={sort} /> : null}
         <label className="admin-field admin-filter-search">
           <span>Search households</span>
           <input
-            defaultValue={params?.q ?? ""}
+            defaultValue={query}
             name="q"
             placeholder="Name, email, phone or address"
             type="search"
@@ -259,27 +295,39 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
         <button className="button button--primary" type="submit">
           Apply filters
         </button>
-        {hasFilters ? (
-          <Link className="admin-clear-filters" href="/admin">
+        {filters ? (
+          <Link className="admin-clear-filters" href={adminListHref(clearParams.toString())}>
             Clear
           </Link>
         ) : null}
       </form>
 
-      <div className="admin-results-count" aria-live="polite">
-        Showing {filteredHouseholds.length} of {dashboard.totalHouseholds} households
+      <div className="admin-list-toolbar">
+        <div className="admin-results-count" aria-live="polite">
+          Showing {households.length} of {visibleRoster.length} households
+        </div>
+        <nav aria-label="Invitation list view" className="admin-view-switch">
+          <Link aria-current={view === "sheet" ? "page" : undefined} href={sheetHref} scroll={false}>
+            Spreadsheet
+          </Link>
+          <Link aria-current={view === "cards" ? "page" : undefined} href={cardsHref} scroll={false}>
+            Cards
+          </Link>
+        </nav>
       </div>
 
       <section className="admin-list" aria-label="Invitation households">
-        {filteredHouseholds.length > 0 ? (
-          filteredHouseholds.map((household) => (
-            <HouseholdCard household={household} key={household.id} />
+        {households.length > 0 ? view === "sheet" ? (
+          <AdminInvitationSheet households={households} listQuery={listQuery} sort={sort} />
+        ) : (
+          households.map((household) => (
+            <HouseholdCard household={household} key={household.id} listQuery={listQuery} />
           ))
         ) : (
           <div className="admin-card">
-            <h2>{dashboard.totalHouseholds ? "No households match" : "No households yet"}</h2>
+            <h2>{visibleRoster.length ? "No households match" : "No households yet"}</h2>
             <p>
-              {dashboard.totalHouseholds
+              {visibleRoster.length
                 ? "Clear or adjust the filters to see more invitation records."
                 : "Add the first household to begin preparing the invitation list."}
             </p>
